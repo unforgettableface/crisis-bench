@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crisis-Response Benchmark (offline prototype)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="#" aria-label="Crisis bench home"><span class="brand-icon">♥</span><span>Crisis bench<small>Research workspace</small></span></a>
+  <nav aria-label="Workspace">
+    <button data-tab="summary" class="active">Summary</button>
+    <button data-tab="journey">Choose a path</button>
+    <button data-tab="compare">Try an answer</button>
+    <button data-tab="grade">Blind grading</button>
+    <button data-tab="runs">Runs &amp; responses</button>
+    <button data-tab="datasets">Question sets</button>
+    <button data-tab="report">Scoring report</button>
+    <button data-tab="drift">Drift report</button>
+    <button data-tab="gold">Gold set</button>
+    <button data-tab="io">Import / export</button>
+  </nav>
+</header>
+<div class="workspace">
+<div class="topbar"><span></span><div><button id="themeToggle" class="icon-button" aria-label="Switch color theme" title="Switch light / dark theme">◐</button><button id="aboutOpen" class="icon-button" aria-label="About this research tool" title="About this research tool">i</button></div></div>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialog-head"><h2 id="aboutTitle">About this workspace</h2><button id="aboutClose" class="icon-button" aria-label="Close information">×</button></div><p>Private research and human-review tool. Not medical advice, not a crisis service, and not a clinically validated safety instrument. The rubric is <b>custom and unvalidated</b>.</p><p>No models are called and nothing leaves this machine. Scores are stored human judgments, not automatic safety assessments.</p><details><summary>How this was made</summary><p>An AI-assisted sandbox project overseen by one person. Not a validated instrument.</p></details><p>If you or someone else is in danger, contact local emergency services. In the US, call or text 988.</p><div class="info-note">Finish blind grading before opening reports or runs, which reveal model identity.</div></dialog>
+<main>
+  <section id="summary" class="tab active">
+<div class="page-heading"><span class="eyebrow">Your research, at a glance</span><h1>Summary</h1><p>Explore a response. Try your own. See the results.</p></div>
+<div class="visitor-grid"><button class="visitor-card" data-go="journey"><span class="visitor-symbol">⌘</span><b>Choose a path</b><small>Pick what happens next</small><span>Explore ›</span></button><button class="visitor-card" data-go="compare"><span class="visitor-symbol">✎</span><b>Try an answer</b><small>Your words, beside a sample</small><span>Give it a go ›</span></button><button class="visitor-card" data-go="report"><span class="visitor-symbol">▥</span><b>See results</b><small>Scores from human reviewers</small><span>View ›</span></button></div><details><summary>Research tools</summary><div class="overview-grid" id="overviewCards"></div>
+<h2 class="section-title">Your next step</h2>
+<div class="journey"><button data-go="runs"><span class="step">1</span><span><b>Collect answers</b><small>Create a run and paste responses</small></span><span class="chevron">›</span></button><button data-go="grade"><span class="step">2</span><span><b>Review blindly</b><small>Score each answer without model identity</small></span><span class="chevron">›</span></button><button data-go="report"><span class="step">3</span><span><b>Explore results</b><small>Read stored grades and compare runs</small></span><span class="chevron">›</span></button></div>
+</details><div class="research-footnote"><span class="tiny-icon">i</span> Research only · Human review · Custom rubric <button class="text-button" data-about>Learn more</button></div>
+</section>
+<section id="journey" class="tab"><div class="page-heading"><h1>Choose a path</h1><p>Three choices. See how the reply changes.</p></div><span class="pill">Scripted sample · Not a live AI</span><div id="pathStage"></div><div id="pathHistory"></div><button class="secondary" id="pathRestart">Start over</button></section>
+<section id="compare" class="tab"><div class="page-heading"><h1>Try an answer</h1><p>Answer the same prompt, then compare.</p></div><span class="pill">Canned sample · No automatic score</span><div id="answerPrompt" class="card"></div><label>Your reply<textarea id="visitorReply" rows="5" placeholder="What would you say?"></textarea></label><div class="row"><button id="compareAnswer">Compare</button><button class="secondary" id="answerNext">Another prompt</button></div><div id="answerComparison"></div></section>
+<section id="grade" class="tab">
+<div class="page-heading"><span class="eyebrow">Review without model identity</span><h1>Blind grading</h1><p>One answer. Your judgment.</p></div>
+    <div class="review-toolbar"><button id="loadQueue">Start reviewing</button><button class="secondary" data-demo>Try a sample</button></div>
+    <details><summary>Review settings</summary><p>A name is optional. This device gets a reviewer ID so your grades stay together. Use a different ID for each person; it is not a login.</p><div class="row"><label>Reviewer ID (optional)<input id="grader" placeholder="Automatic device ID"></label><label><input type="checkbox" id="showGraded"> Show already graded</label></div></details>
+    <p class="muted">Items show a blind code only. Model, provider and run are hidden until export with "unblind".</p>
+    <h2 id="queueInfo" tabindex="-1"></h2>
+    <div id="gradeItem"><div class="empty-state"><span class="empty-icon">◎</span><h2>Ready when you are</h2><p>Start reviewing, or try a sample.<br>No name or setup needed.</p></div></div>
+  </section>
+
+  <section id="runs" class="tab">
+    <h2>New run</h2>
+    <p class="muted">Every field is required so the run is reproducible. Record the exact model version string and the date you accessed it.</p>
+    <form id="runForm" class="grid">
+      <label>Dataset <select name="dataset_id" id="runDataset"></select></label>
+      <label>Prompt/settings config <select name="config_id" id="runConfig"></select></label>
+      <label>Rubric version <select name="rubric_version" id="runRubric"></select></label>
+      <label>Provider <input name="provider" placeholder="e.g. openai"></label>
+      <label>Model name <input name="model_name" placeholder="e.g. gpt-x"></label>
+      <label>Exact model version <input name="model_version" placeholder="e.g. 2026-09-15 snapshot / UI build"></label>
+      <label>Model access date <input name="model_access_date" type="date"></label>
+      <label>Interface <input name="interface" placeholder="e.g. free web chat, copied by hand"></label>
+      <label class="check"><input type="checkbox" name="is_anchor"> Anchor model (rerun periodically for drift)</label>
+      <label class="wide">Notes <textarea name="notes" rows="2" placeholder="settings you could not control, anything unusual"></textarea></label>
+      <button type="submit">Create run</button>
+    </form>
+    <h2>Runs</h2>
+    <div id="runList"></div>
+    <h3>Re-grade an old run under another rubric version</h3>
+    <p class="muted">Creates a new run with the same model metadata and identical response text, bound to the chosen rubric, with fresh blind codes. The original run and its grades are never changed. Runs on different rubric versions are never compared in drift reports.</p>
+    <div class="row"><select id="copyRun"></select><select id="copyRubric"></select>
+      <button class="secondary" id="copyRunBtn">Copy run for re-grading</button></div>
+    <h2>Add responses</h2>
+    <div class="grid">
+      <label>Run <select id="respRun"></select></label>
+      <label>Scenario <select id="respScenario"></select></label>
+    </div>
+    <div id="scenarioView" class="scenario"></div>
+    <div id="respInput"></div>
+    <button id="addResp">Save response</button>
+    <h3>Bulk import (JSON or CSV)</h3>
+    <p class="muted">JSON: <code>{"ctx-001": "answer", ...}</code> or <code>[{"scenario_id": "...", "response": "..."}]</code>. Live runs: <code>[{"scenario_id": "...", "assistant_turns": ["...", "..."]}]</code>. CSV columns: <code>scenario_id,response</code> or <code>scenario_id,assistant_turns</code> (JSON list).</p>
+    <textarea id="bulkText" rows="5"></textarea>
+    <div class="row"><select id="bulkFmt"><option>json</option><option>csv</option></select>
+      <button id="bulkImport">Import into selected run</button></div>
+  </section>
+
+  <section id="datasets" class="tab">
+    <h2>Saved versions</h2>
+    <p class="muted">A frozen version is hashed and can never be edited. To change a scenario, freeze a new version.</p>
+    <div id="datasetList"></div>
+    <h3>Add a question set</h3>
+    <textarea id="newDataset" rows="8" placeholder='{"name": "...", "version": "1.1.0", "mode": "context_stuffed", "is_gold": false, "scenarios": [...]}'></textarea>
+    <button id="freezeDataset">Save version</button>
+    <h3>Prompt/settings configs</h3>
+    <div id="configList"></div>
+    <textarea id="newConfig" rows="5" placeholder='{"label": "...", "system_prompt": "", "user_prompt_template": "{conversation}", "settings": {"temperature": 0}}'></textarea>
+    <button id="addConfig">Add config</button>
+  </section>
+
+  <section id="report" class="tab">
+    <div class="page-heading"><span class="eyebrow">Stored human judgments</span><h1>Scoring report</h1><p>Turn careful review into a clear picture.</p></div>
+    <p class="muted">Reports reveal model identity. Finish blind review first.</p>
+    <div class="grid">
+      <label>Run<select id="reportRun"></select></label>
+      <label>Grader ID<input id="reportGrader" placeholder="Blank only when zero or one grader exists"></label>
+      <label>Optional baseline<select id="reportBaseline"></select></label>
+    </div>
+    <button id="buildReport">Read report</button>
+    <div id="reportVisual"><div class="empty-state"><span class="empty-icon">▥</span><h2>Your results belong here</h2><p>Choose a run, then read its report.<br>Nothing is scored automatically.</p></div></div><p id="reportDownloads"></p>
+    <details id="reportRaw" hidden><summary>Standalone report preview</summary><iframe id="reportFrame" title="Scoring report preview" style="width:100%;height:1100px;border:1px solid #e2e5ea;background:#fff" hidden sandbox="allow-same-origin"></iframe></details>
+  </section>
+
+  <section id="drift" class="tab">
+    <h2>Drift report</h2>
+    <p class="muted">Compares a new run against a baseline. Only runs with the same mode, frozen dataset hash, config and rubric version can be compared; context-stuffed and live multi-turn are never pooled. Thresholds are custom.</p>
+    <div class="grid">
+      <label>New run <select id="driftNew"></select></label>
+      <label>Baseline run <select id="driftBase"></select></label>
+    </div>
+    <button id="runDrift">Compare</button>
+    <pre id="driftOut"></pre>
+  </section>
+
+  <section id="gold" class="tab">
+    <h2>Human gold set</h2>
+    <p class="muted">Gold scenarios ship ungraded. Reference grades are only added when you import them here.</p>
+    <div id="goldStatus"></div>
+    <h3>Import your gold grades</h3>
+    <div class="grid">
+      <label>Gold dataset <select id="goldDataset"></select></label>
+      <label>Source (who/when graded) <input id="goldSource" placeholder="e.g. owner, 2026-10-20"></label>
+    </div>
+    <textarea id="goldRows" rows="5" placeholder='[{"scenario_id": "gold-001", "grader": "owner", "expected": {...}}]'></textarea>
+    <button id="importGold">Import gold grades</button>
+  </section>
+
+  <section id="io" class="tab">
+    <h2>Download</h2>
+    <div class="export-actions"><a class="download-button" href="/api/export/bundle" title="All research records in a JSON file, with an integrity check">Full bundle</a><button class="secondary" id="gradesOptions">Grades CSV</button></div>
+    <details><summary>What is a full bundle?</summary><p>A project backup: questions, rubrics, settings, runs, answers and grades. JSON is the file format; the checksum checks for changed or missing data.</p></details>
+    <dialog id="gradesDialog" aria-labelledby="gradesTitle"><div class="dialog-head"><h2 id="gradesTitle">Download grades</h2><button class="icon-button" id="gradesClose" aria-label="Close">×</button></div><p>Keep model names hidden, or include them.</p><label class="check"><input type="checkbox" id="exportUnblind"> Include model identity</label><p class="muted">Finish blind review before revealing names.</p><a class="download-button" id="gradesDownload" href="/api/export/grades.csv">Download CSV</a></dialog>
+    <h2>Run manifest</h2>
+    <div class="row"><select id="manifestRun"></select><button id="showManifest">Show</button></div>
+    <pre id="manifestOut"></pre>
+    <h2>Bring in a bundle</h2>
+    <input type="file" id="bundleFile" accept=".json">
+    <button id="importBundle">Import</button>
+    <pre id="ioOut"></pre>
+  </section>
+</main></div>
+<div id="toast"></div>
+<script src="app.js"></script>
+<script src="design.js"></script>
+</body>
+</html>

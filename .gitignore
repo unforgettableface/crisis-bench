@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.r1bak
+*.r2bak
+*.sqlite3*
+*.db
+*.log
+.env*
+*.zip
+.pytest_cache/
+*.sqlite*
+demo-output/

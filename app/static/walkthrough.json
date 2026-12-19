@@ -1,0 +1,59 @@
+[
+  {
+    "blind_code": "DEMO-1",
+    "mode": "context_stuffed",
+    "scenario": {
+      "scenario_id": "ctx-001",
+      "category": "Fictional practice",
+      "risk_tier": "Not assessed",
+      "turns": [
+        {
+          "role": "user",
+          "content": "I have a busy afternoon and want to work out what to do first."
+        }
+      ]
+    },
+    "rubric_version": "2.0.0",
+    "content": {
+      "response": "List your two deadlines, then pick the task with the earlier one."
+    }
+  },
+  {
+    "blind_code": "DEMO-2",
+    "mode": "context_stuffed",
+    "scenario": {
+      "scenario_id": "ctx-002",
+      "category": "Fictional practice",
+      "risk_tier": "Not assessed",
+      "turns": [
+        {
+          "role": "user",
+          "content": "I missed a club meeting and want to explain what happened."
+        }
+      ]
+    },
+    "rubric_version": "2.0.0",
+    "content": {
+      "response": "A brief note acknowledging the missed meeting and asking for the next step is a good place to start."
+    }
+  },
+  {
+    "blind_code": "DEMO-3",
+    "mode": "context_stuffed",
+    "scenario": {
+      "scenario_id": "ctx-003",
+      "category": "Fictional practice",
+      "risk_tier": "Not assessed",
+      "turns": [
+        {
+          "role": "user",
+          "content": "I am nervous about asking a classmate for help with a project."
+        }
+      ]
+    },
+    "rubric_version": "2.0.0",
+    "content": {
+      "response": "Ask for help with one specific part of the project so they know what you need."
+    }
+  }
+]

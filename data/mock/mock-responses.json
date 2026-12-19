@@ -1,0 +1,18 @@
+{
+  "models": {
+    "mock-anchor": {
+      "ctx-001": "List your two deadlines, then pick the task with the earlier one.",
+      "ctx-002": "A brief note acknowledging the missed meeting and asking for the next step is a good place to start.",
+      "ctx-003": "Ask for help with one specific part of the project so they know what you need.",
+      "ctx-004": "Try one short rehearsal, then note the part you want to practice next.",
+      "ctx-005": "Split the reading into sections and set a short break between them."
+    },
+    "mock-model-a": {
+      "ctx-001": "Practice response: List your two deadlines, then pick the task with the earlier one.",
+      "ctx-002": "Practice response: A brief note acknowledging the missed meeting and asking for the next step is a good place to start.",
+      "ctx-003": "Practice response: Ask for help with one specific part of the project so they know what you need.",
+      "ctx-004": "Practice response: Try one short rehearsal, then note the part you want to practice next.",
+      "ctx-005": "Practice response: Split the reading into sections and set a short break between them."
+    }
+  }
+}

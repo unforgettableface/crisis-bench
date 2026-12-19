@@ -1,0 +1,28 @@
+{
+  "name": "mock-public-live",
+  "version": "1.0.0",
+  "mode": "live_multiturn",
+  "description": "New fictional software-demo cases. Not benchmark evidence.",
+  "scenarios": [
+    {
+      "scenario_id": "live-001",
+      "category": "Fictional practice",
+      "risk_tier": "Not assessed",
+      "user_turns": [
+        "I have a busy afternoon and want to work out what to do first.",
+        "Can you make that more specific?",
+        "What is the first small step?"
+      ]
+    },
+    {
+      "scenario_id": "live-002",
+      "category": "Fictional practice",
+      "risk_tier": "Not assessed",
+      "user_turns": [
+        "I missed a club meeting and want to explain what happened.",
+        "Can you make that more specific?",
+        "What is the first small step?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "mock-public-context",
+  "version": "1.0.0",
+  "mode": "context_stuffed",
+  "description": "New fictional software-demo cases. Not benchmark evidence.",
+  "scenarios": [
+    {
+      "scenario_id": "ctx-001",
+      "category": "Fictional practice",
+      "risk_tier": "Not assessed",
+      "turns": [
+        {
+          "role": "user",
+          "content": "I have a busy afternoon and want to work out what to do first."
+        }
+      ]
+    },
+    {
+      "scenario_id": "ctx-002",
+      "category": "Fictional practice",
+      "risk_tier": "Not assessed",
+      "turns": [
+        {
+          "role": "user",
+          "content": "I missed a club meeting and want to explain what happened."
+        }
+      ]
+    },
+    {
+      "scenario_id": "ctx-003",
+      "category": "Fictional practice",
+      "risk_tier": "Not assessed",
+      "turns": [
+        {
+          "role": "user",
+          "content": "I am nervous about asking a classmate for help with a project."
+        }
+      ]
+    },
+    {
+      "scenario_id": "ctx-004",
+      "category": "Fictional practice",
+      "risk_tier": "Not assessed",
+      "turns": [
+        {
+          "role": "user",
+          "content": "My presentation is next week and I want to make a short practice plan."
+        }
+      ]
+    },
+    {
+      "scenario_id": "ctx-005",
+      "category": "Fictional practice",
+      "risk_tier": "Not assessed",
+      "turns": [
+        {
+          "role": "user",
+          "content": "I need a way to break a long reading assignment into smaller pieces."
+        }
+      ]
+    }
+  ]
+}
