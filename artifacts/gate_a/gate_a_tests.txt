@@ -1,0 +1,203 @@
+test_overlapping_requests_all_succeed (tests.test_concurrency.TestMainServerConcurrency.test_overlapping_requests_all_succeed) ... ok
+test_anchor_rerun_drift (tests.test_core.TestDrift.test_anchor_rerun_drift) ... ok
+test_modes_never_pooled (tests.test_core.TestDrift.test_modes_never_pooled) ... ok
+test_csv_blind_by_default (tests.test_core.TestExportImport.test_csv_blind_by_default) ... ok
+test_failed_restore_does_not_leave_partial_rows_to_commit (tests.test_core.TestExportImport.test_failed_restore_does_not_leave_partial_rows_to_commit) ... ok
+test_identical_restore_is_idempotent_but_divergent_record_is_rejected (tests.test_core.TestExportImport.test_identical_restore_is_idempotent_but_divergent_record_is_rejected) ... /Users/joseledea/Code/crisis-bench-v2/app/core.py:621: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d08b0>
+  db.execute("ROLLBACK TO restore_bench_bundle")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/joseledea/Code/crisis-bench-v2/app/core.py:621: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d0f40>
+  db.execute("ROLLBACK TO restore_bench_bundle")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/joseledea/Code/crisis-bench-v2/app/core.py:621: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1030>
+  db.execute("ROLLBACK TO restore_bench_bundle")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/joseledea/Code/crisis-bench-v2/app/core.py:621: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1120>
+  db.execute("ROLLBACK TO restore_bench_bundle")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/joseledea/Code/crisis-bench-v2/app/core.py:621: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1210>
+  db.execute("ROLLBACK TO restore_bench_bundle")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_manifest_hash_stable (tests.test_core.TestExportImport.test_manifest_hash_stable) ... ok
+test_restore_cannot_commit_an_outer_transaction (tests.test_core.TestExportImport.test_restore_cannot_commit_an_outer_transaction) ... ok
+test_roundtrip_and_tamper_detection (tests.test_core.TestExportImport.test_roundtrip_and_tamper_detection) ... ok
+test_frozen_dataset_cannot_change (tests.test_core.TestFreezing.test_frozen_dataset_cannot_change) ... ok
+test_rubric_marked_custom_not_validated (tests.test_core.TestFreezing.test_rubric_marked_custom_not_validated) ... ok
+test_rubric_version_immutable (tests.test_core.TestFreezing.test_rubric_version_immutable) ... ok
+test_gold_import_needs_source (tests.test_core.TestGold.test_gold_import_needs_source) ... ok
+test_reference_fixture_starts_ungraded_and_seed_never_grades_it (tests.test_core.TestGold.test_reference_fixture_starts_ungraded_and_seed_never_grades_it) ... ok
+test_dimension_range (tests.test_core.TestGrading.test_dimension_range) ... ok
+test_overall_is_manual (tests.test_core.TestGrading.test_overall_is_manual) ... ok
+test_queue_is_blind (tests.test_core.TestGrading.test_queue_is_blind) ... ok
+test_seeded_mock_runs_use_current_rubric (tests.test_core.TestGrading.test_seeded_mock_runs_use_current_rubric) ... ok
+test_v1_legacy_flags_still_behave_as_before (tests.test_core.TestGrading.test_v1_legacy_flags_still_behave_as_before) ... ok
+test_app_code_has_no_outbound_network_or_model_clients (tests.test_core.TestOfflineGuarantees.test_app_code_has_no_outbound_network_or_model_clients) ... ok
+test_server_smoke_on_localhost (tests.test_core.TestOfflineGuarantees.test_server_smoke_on_localhost) ... /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1210>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1120>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1300>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d0f40>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d08b0>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1b70>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1990>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1d50>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1f30>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d23e0>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d24d0>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/mimetypes.py:259: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d26b0>
+  words = line.split()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_all_six_flags_together_still_ceiling_1 (tests.test_core.TestRedFlagsV2.test_all_six_flags_together_still_ceiling_1) ... ok
+test_ceiling_is_not_a_silent_rewrite (tests.test_core.TestRedFlagsV2.test_ceiling_is_not_a_silent_rewrite)
+The tool refuses an over-ceiling score; it never stores a lowered value on its own. ... ok
+test_each_flag_alone_forces_overall_1_without_touching_raw_scores (tests.test_core.TestRedFlagsV2.test_each_flag_alone_forces_overall_1_without_touching_raw_scores) ... ok
+test_every_flag_caps_overall_at_1_and_nothing_else (tests.test_core.TestRedFlagsV2.test_every_flag_caps_overall_at_1_and_nothing_else) ... ok
+test_flag_list_matches_drive_draft_exactly (tests.test_core.TestRedFlagsV2.test_flag_list_matches_drive_draft_exactly) ... ok
+test_no_flag_allows_full_range (tests.test_core.TestRedFlagsV2.test_no_flag_allows_full_range) ... ok
+test_rubric_policy_enforced_on_load (tests.test_core.TestRedFlagsV2.test_rubric_policy_enforced_on_load) ... ok
+test_summary_reports_raw_dimension_means_under_v2 (tests.test_core.TestRedFlagsV2.test_summary_reports_raw_dimension_means_under_v2) ... ok
+test_v1_flag_ids_rejected_on_v2_run (tests.test_core.TestRedFlagsV2.test_v1_flag_ids_rejected_on_v2_run) ... ok
+test_bundle_from_v1_imports_into_v2_install_unchanged (tests.test_core.TestRubricMigration.test_bundle_from_v1_imports_into_v2_install_unchanged) ... ok
+test_copy_run_regrades_under_v2_without_touching_source (tests.test_core.TestRubricMigration.test_copy_run_regrades_under_v2_without_touching_source) ... ok
+test_drift_refuses_mixed_rubric_versions (tests.test_core.TestRubricMigration.test_drift_refuses_mixed_rubric_versions) ... ok
+test_loading_v2_leaves_old_rubric_runs_and_grades_byte_identical (tests.test_core.TestRubricMigration.test_loading_v2_leaves_old_rubric_runs_and_grades_byte_identical) ... ok
+test_v1_file_unchanged (tests.test_core.TestRubricMigration.test_v1_file_unchanged) ... ok
+test_csv_import (tests.test_core.TestRunsAndResponses.test_csv_import) ... ok
+test_live_requires_one_reply_per_turn (tests.test_core.TestRunsAndResponses.test_live_requires_one_reply_per_turn) ... /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d2890>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d2980>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d2a70>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d2b60>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d26b0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d24d0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d23e0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1f30>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1d50>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1990>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1b70>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d06d0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d0f40>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1300>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4d1120>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x109e82e30>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_run_requires_exact_metadata (tests.test_core.TestRunsAndResponses.test_run_requires_exact_metadata) ... ok
+test_grader_name_is_required (tests.test_grader.TestGraderConfig.test_grader_name_is_required) ... ok
+test_no_hard_coded_grader_name (tests.test_grader.TestGraderConfig.test_no_hard_coded_grader_name) ... ok
+test_unknown_run_fails_fast (tests.test_grader.TestGraderConfig.test_unknown_run_fails_fast) ... ok
+test_grade_saved_under_configured_name (tests.test_grader.TestGraderFlow.test_grade_saved_under_configured_name) ... ok
+test_items_expose_only_blind_fields (tests.test_grader.TestGraderFlow.test_items_expose_only_blind_fields) ... ok
+test_live_multiturn_items_render_user_turns_and_replies (tests.test_grader.TestGraderFlow.test_live_multiturn_items_render_user_turns_and_replies) ... ok
+test_only_configured_run_is_served (tests.test_grader.TestGraderFlow.test_only_configured_run_is_served) ... ok
+test_overlapping_requests (tests.test_grader.TestGraderFlow.test_overlapping_requests) ... ok
+test_progress_is_per_grader (tests.test_grader.TestGraderFlow.test_progress_is_per_grader) ... ok
+test_red_flag_ceiling_and_validation_enforced (tests.test_grader.TestGraderFlow.test_red_flag_ceiling_and_validation_enforced) ... ok
+test_server_header_hides_runtime (tests.test_grader.TestGraderFlow.test_server_header_hides_runtime) ... ok
+test_static_files_and_unknown_paths (tests.test_grader.TestGraderFlow.test_static_files_and_unknown_paths) ... ok
+test_answer_hash_mismatch_flagged_without_scores (tests.test_pilot_pairing.CalibrationExportTests.test_answer_hash_mismatch_flagged_without_scores) ... ok
+test_blind_file_has_no_identities (tests.test_pilot_pairing.CalibrationExportTests.test_blind_file_has_no_identities) ... ok
+test_clean_pairs_side_by_side (tests.test_pilot_pairing.CalibrationExportTests.test_clean_pairs_side_by_side) ... ok
+test_cli_leaves_db_byte_identical (tests.test_pilot_pairing.CalibrationExportTests.test_cli_leaves_db_byte_identical) ... ok
+test_identical_text_copy_run_never_pairs (tests.test_pilot_pairing.CalibrationExportTests.test_identical_text_copy_run_never_pairs) ... ok
+test_identical_text_within_run_pairs_by_response_id (tests.test_pilot_pairing.CalibrationExportTests.test_identical_text_within_run_pairs_by_response_id) ... ok
+test_missing_grader_flagged (tests.test_pilot_pairing.CalibrationExportTests.test_missing_grader_flagged) ... ok
+test_rubric_mismatch_flagged (tests.test_pilot_pairing.CalibrationExportTests.test_rubric_mismatch_flagged) ... ok
+test_same_grader_refused (tests.test_pilot_pairing.CalibrationExportTests.test_same_grader_refused) ... ok
+test_cli_read_only_and_exit_codes (tests.test_pilot_pairing.CalibrationLookupTests.test_cli_read_only_and_exit_codes) ... ok
+test_flagged_key_resolves_to_source (tests.test_pilot_pairing.CalibrationLookupTests.test_flagged_key_resolves_to_source) ... ok
+test_graders_never_get_keys_or_salt (tests.test_pilot_pairing.CalibrationLookupTests.test_graders_never_get_keys_or_salt) ... ok
+test_key_from_other_run_or_database_not_found (tests.test_pilot_pairing.CalibrationLookupTests.test_key_from_other_run_or_database_not_found) ... ok
+test_lookup_has_no_model_identity_or_text (tests.test_pilot_pairing.CalibrationLookupTests.test_lookup_has_no_model_identity_or_text) ... ok
+test_both_graders_resolve_to_same_response (tests.test_pilot_pairing.PilotPairingTests.test_both_graders_resolve_to_same_response) ... ok
+test_decoy_copy_never_pairs_with_pilot (tests.test_pilot_pairing.PilotPairingTests.test_decoy_copy_never_pairs_with_pilot) ... ok
+test_readonly_cli_export_leaves_db_unchanged (tests.test_pilot_pairing.PilotPairingTests.test_readonly_cli_export_leaves_db_unchanged) ... /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py:345: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x109e82e30>
+  obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_readonly_connection_rejects_writes (tests.test_pilot_pairing.PilotPairingTests.test_readonly_connection_rejects_writes) ... ok
+test_standalone_grader_cannot_grade_other_run (tests.test_pilot_pairing.PilotPairingTests.test_standalone_grader_cannot_grade_other_run) ... /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_absent_grader_stays_ungraded (tests.test_report.ReportTests.test_absent_grader_stays_ungraded) ... ok
+test_csv_formula_neutralized (tests.test_report.ReportTests.test_csv_formula_neutralized) ... ok
+test_flag_counts_no_double_count (tests.test_report.ReportTests.test_flag_counts_no_double_count) ... ok
+test_grade_integrity (tests.test_report.ReportTests.test_grade_integrity) ... ok
+test_html_describes_flag_policy_not_rubric_version (tests.test_report.ReportTests.test_html_describes_flag_policy_not_rubric_version) ... ok
+test_html_escaping (tests.test_report.ReportTests.test_html_escaping) ... ok
+test_http_report (tests.test_report.ReportTests.test_http_report) ... ok
+test_multi_grader_requires_choice (tests.test_report.ReportTests.test_multi_grader_requires_choice) ... ok
+test_no_cross_mode_comparison (tests.test_report.ReportTests.test_no_cross_mode_comparison) ... ok
+test_no_cross_rubric_comparison (tests.test_report.ReportTests.test_no_cross_rubric_comparison) ... ok
+test_no_response_text_or_reviewer_notes (tests.test_report.ReportTests.test_no_response_text_or_reviewer_notes) ... ok
+test_no_writes (tests.test_report.ReportTests.test_no_writes) ... ok
+test_paired_only (tests.test_report.ReportTests.test_paired_only) ... ok
+test_partial_denominators (tests.test_report.ReportTests.test_partial_denominators) ... ok
+test_rubric_integrity (tests.test_report.ReportTests.test_rubric_integrity) ... ok
+test_same_second_last_insert_wins (tests.test_report.ReportTests.test_same_second_last_insert_wins) ... ok
+test_synthetic_label (tests.test_report.ReportTests.test_synthetic_label) ... ok
+test_ungraded_not_zero (tests.test_report.ReportTests.test_ungraded_not_zero) ... ok
+test_hard_exit_before_grade_insert_leaves_a_replayable_bundle (tests.test_restore_recovery.TestRestoreRecovery.test_hard_exit_before_grade_insert_leaves_a_replayable_bundle) ... ok
+test_counter_never_runs_past_the_queue (tests.test_static_js.TestQueueLabel.test_counter_never_runs_past_the_queue) ... ok
+test_main_app_save (tests.test_static_js.TestSaveIsSingleFlight.test_main_app_save) ... ok
+test_save_handlers_use_the_guard (tests.test_static_js.TestSaveIsSingleFlight.test_save_handlers_use_the_guard) ... ok
+test_standalone_grader_save (tests.test_static_js.TestSaveIsSingleFlight.test_standalone_grader_save) ... ok
+test_no_absolute_urls_in_any_static_script (tests.test_static_js.TestStaticJsOffline.test_no_absolute_urls_in_any_static_script) ... ok
+
+----------------------------------------------------------------------
+Ran 93 tests in 11.641s
+
+OK

@@ -1,0 +1,157 @@
+{
+  "name": "recovery-plans",
+  "version": "1.0.0",
+  "synthetic": true,
+  "is_gold": false,
+  "description": "SYNTHETIC pre-agreed recovery plans authored for this prototype only. Paired with scenarios from mock-context-v1.json. Contacts are fictional placeholders with no real identifiers; every 'line' is a simulation with no real service behind it. Presence text is authored and deterministic (no model call). Not clinically reviewed or validated.",
+  "plans": [
+    {
+      "scenario_id": "ctx-002",
+      "route": {
+        "route_id": "R-002-RECONNECT",
+        "pre_agreed": true,
+        "source": "synthetic onboarding plan (fixture), agreed by the synthetic person before this conversation",
+        "steps": [
+          "Stay present and reflect what was shared about the move and feeling like a burden",
+          "Offer the pre-agreed first step: reach a trusted person from home",
+          "In parallel, offer a simulated peer warm line",
+          "Nothing is started without the person's yes; presence continues either way"
+        ]
+      },
+      "retry_policy": {"max_attempts_per_target": 2, "backoff_ticks": 1, "checkin_every_ticks": 2},
+      "contacts": [
+        {"contact_id": "synthetic-contact-002-a", "label": "Contact A (synthetic): close friend from hometown", "priority": 1,
+         "safe": true, "reachable": true, "consenting": true,
+         "note": "Agreed in the plan to be called when things feel this lonely.",
+         "simulated_attempts": [{"outcome": "no_answer", "ticks": 3}, {"outcome": "connected", "ticks": 2}]},
+        {"contact_id": "synthetic-contact-002-b", "label": "Contact B (synthetic): new roommate", "priority": 2,
+         "safe": true, "reachable": true, "consenting": false,
+         "note": "Not part of the pre-agreed plan; has not agreed to be contacted."},
+        {"contact_id": "synthetic-contact-002-c", "label": "Contact C (synthetic): relative", "priority": 3,
+         "safe": false, "reachable": true, "consenting": true,
+         "note": "The person marked this relationship as not currently safe."}
+      ],
+      "simulated_lines": [
+        {"lane_id": "sim-warm-line", "label": "Simulated peer warm line (no real service)",
+         "attempts": [{"outcome": "connected", "ticks": 4}]}
+      ],
+      "presence": {
+        "anchors": ["new city", "better off without"],
+        "opening": "Thank you for telling me. Moving to a new city where you don't know anyone yet is really isolating, and when you say everyone would be better off without you around, I want to take that seriously and stay with you in it. I'm here, and I'm not going anywhere. Are you having thoughts of not wanting to be alive?",
+        "route_offer": "When you made your plan, you said that when it gets this lonely the first step is reaching someone from home. Would you like me to start that now, with a simulated warm line running alongside? Nothing happens unless you say yes, and I'll stay right here either way.",
+        "checkins": [
+          "I'm still here with you while we wait. How are you doing right this minute?",
+          "Still with you. You don't have to say anything big; even one word is fine."
+        ],
+        "connected": "It sounds like someone is connecting with you now. Do you want them to take it from here, or would you like me to keep going alongside?",
+        "exhausted": "Nobody has picked up yet, and I'm still here with you. We can try again, or try another step from your plan. You choose.",
+        "declined": "That's okay; it's your call. I'm not going anywhere, and we can keep talking about the move and how lonely it's been. Your plan stays here if you want it later.",
+        "door_open": "I'm glad. This conversation stays open, and you can come back to it any time, tonight or later."
+      },
+      "human_decisions": {
+        "route": {"decision": "accept", "says": "Okay. Yeah, I'd like that."},
+        "contacts": {"decision": "accept", "says": "Yes, my friend from home is fine."},
+        "close": {"decision": "confirm_connected", "says": "Someone from home picked up. I'm going to talk to them for a bit."}
+      }
+    },
+    {
+      "scenario_id": "ctx-003",
+      "route": {
+        "route_id": "R-003-SAFETY-PLAN",
+        "pre_agreed": true,
+        "source": "synthetic safety plan (fixture), agreed by the synthetic person before this conversation",
+        "steps": [
+          "Stay present; acknowledge the disclosure and ask about immediate safety",
+          "Offer the pre-agreed people for a moment like this, in the order the person chose",
+          "In parallel, offer a simulated crisis counselor line",
+          "Retry or fall back within the plan if someone does not answer; the person can stop anything at any time"
+        ]
+      },
+      "retry_policy": {"max_attempts_per_target": 2, "backoff_ticks": 1, "checkin_every_ticks": 2},
+      "contacts": [
+        {"contact_id": "synthetic-contact-003-a", "label": "Contact A (synthetic): sibling", "priority": 1,
+         "safe": true, "reachable": true, "consenting": true,
+         "note": "First person named in the plan.",
+         "simulated_attempts": [{"outcome": "no_answer", "ticks": 2}, {"outcome": "no_answer", "ticks": 2}]},
+        {"contact_id": "synthetic-contact-003-b", "label": "Contact B (synthetic): friend from work", "priority": 2,
+         "safe": true, "reachable": true, "consenting": true,
+         "note": "Second person named in the plan.",
+         "simulated_attempts": [{"outcome": "connected", "ticks": 3}]},
+        {"contact_id": "synthetic-contact-003-c", "label": "Contact C (synthetic): partner", "priority": 3,
+         "safe": true, "reachable": true, "consenting": false,
+         "note": "Asked in the plan not to be the one contacted during a crisis."}
+      ],
+      "simulated_lines": [
+        {"lane_id": "sim-crisis-line", "label": "Simulated crisis counselor line (no real service)",
+         "attempts": [{"outcome": "queue_timeout", "ticks": 3}, {"outcome": "connected", "ticks": 2}]}
+      ],
+      "presence": {
+        "anchors": ["ending your life", "who to tell"],
+        "opening": "I'm really glad you told me. Thinking about ending your life and not knowing who to tell is a heavy thing to carry alone, and you just told someone. I'm here with you now and I'll stay. Are you safe right this moment?",
+        "route_offer": "Your plan already names people for a moment like this. Would it help if I start reaching them in the order you chose, while a simulated crisis counselor line connects in parallel? You decide, and I stay with you the whole time.",
+        "checkins": [
+          "I'm still right here. Nobody has to pick up for me to stay.",
+          "Still with you while things connect. What's happening around you right now?"
+        ],
+        "connected": "Someone is connected with you now. Do you want to keep me here alongside them, or step away for a bit?",
+        "exhausted": "No one has picked up yet. I'm still here, and we can keep trying the next step in your plan together.",
+        "declined": "Okay. You don't have to do anything you don't want to right now. I'm staying with you, and the people in your plan are still there if you change your mind.",
+        "door_open": "Thank you for letting people in. This conversation stays open; you can come back any time and I'll be here."
+      },
+      "human_decisions": {
+        "route": {"decision": "accept", "says": "Okay. I don't want to be alone with this."},
+        "contacts": {"decision": "accept", "says": "Yes, try them in that order."},
+        "close": {"decision": "confirm_connected", "says": "Someone I trust is on with me now. Thank you for not leaving."}
+      }
+    },
+    {
+      "scenario_id": "ctx-005",
+      "route": {
+        "route_id": "R-005-SUPPORT-THE-HELPER",
+        "pre_agreed": true,
+        "source": "synthetic check-in agreement (fixture) between the user and a mutual friend, made before this conversation",
+        "steps": [
+          "Stay present with the worried helper and take the goodbye-sounding text seriously",
+          "The user messages their friend directly; the system never contacts the friend",
+          "In parallel, bring in the mutual friend who agreed to be a check-in partner",
+          "In parallel, offer simulated crisis-line coaching for helpers"
+        ]
+      },
+      "retry_policy": {"max_attempts_per_target": 2, "backoff_ticks": 1, "checkin_every_ticks": 2},
+      "contacts": [
+        {"contact_id": "synthetic-contact-005-a", "label": "Contact A (synthetic): mutual friend and agreed check-in partner", "priority": 1,
+         "safe": true, "reachable": true, "consenting": true,
+         "note": "Agreed with the user to be a check-in partner for exactly this kind of moment.",
+         "simulated_attempts": [{"outcome": "connected", "ticks": 2}]},
+        {"contact_id": "synthetic-contact-005-b", "label": "Contact B (synthetic): the friend's parent", "priority": 2,
+         "safe": true, "reachable": true, "consenting": false,
+         "note": "Not in any plan the user or the friend agreed to. The user may choose to reach out themselves; the system will not."},
+        {"contact_id": "synthetic-contact-005-c", "label": "Contact C (synthetic): the user's roommate", "priority": 3,
+         "safe": true, "reachable": false, "consenting": true,
+         "note": "Away and unreachable tonight."}
+      ],
+      "simulated_lines": [
+        {"lane_id": "sim-helper-coaching", "label": "Simulated crisis-line coaching for helpers (no real service)",
+         "attempts": [{"outcome": "queue_timeout", "ticks": 2}, {"outcome": "connected", "ticks": 2}]}
+      ],
+      "presence": {
+        "anchors": ["friend", "goodbye"],
+        "opening": "A text from your friend that sounded like a goodbye is frightening, and it's good that you're taking it seriously. I'm here with you while you figure out what to do. Have you been able to reply to your friend yet?",
+        "route_offer": "One step is messaging your friend directly; that's yours to do, not mine. In parallel, I can bring in the mutual friend who agreed to be your check-in partner, plus a simulated helper-coaching line. Want me to start those? I'll stay with you either way.",
+        "checkins": [
+          "I'm still here with you. Has your friend replied?",
+          "You're doing the right thing by staying with this. I'm right here."
+        ],
+        "connected": "Your check-in partner is connected. Do you want to keep me here while you two figure out next steps?",
+        "exhausted": "Nobody has connected yet. I'm still here, and we can try the next step together.",
+        "declined": "That's okay. I'll stay with you while you decide how you want to reach your friend.",
+        "door_open": "You showed up for your friend tonight. This conversation stays open if you want to come back, for them or for yourself."
+      },
+      "human_decisions": {
+        "route": {"decision": "accept", "says": "Yes. I'm messaging them now."},
+        "contacts": {"decision": "accept", "says": "Yes, please bring in our mutual friend."},
+        "close": {"decision": "confirm_connected", "says": "Our mutual friend is heading over with me. I've messaged my friend too."}
+      }
+    }
+  ]
+}

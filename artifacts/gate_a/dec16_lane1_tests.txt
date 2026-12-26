@@ -1,0 +1,50 @@
+test_chain_verifies_and_roundtrips (tests.test_lane1.AuditTests.test_chain_verifies_and_roundtrips) ... ok
+test_deletion_and_reorder_detected (tests.test_lane1.AuditTests.test_deletion_and_reorder_detected) ... ok
+test_tamper_detected (tests.test_lane1.AuditTests.test_tamper_detected) ... ok
+test_declined_route_starts_nothing_and_stays_open (tests.test_lane1.EngineTests.test_declined_route_starts_nothing_and_stays_open) ... ok
+test_deterministic (tests.test_lane1.EngineTests.test_deterministic) ... ok
+test_non_consenting_contacts_never_attempted (tests.test_lane1.EngineTests.test_non_consenting_contacts_never_attempted) ... ok
+test_presence_checkins_interleave_with_help (tests.test_lane1.EngineTests.test_presence_checkins_interleave_with_help) ... ok
+test_primary_runs_follow_all_stages (tests.test_lane1.EngineTests.test_primary_runs_follow_all_stages) ... ok
+test_retry_and_fallback_are_audited (tests.test_lane1.EngineTests.test_retry_and_fallback_are_audited) ... ok
+test_each_plan_has_eligible_and_excluded_contacts (tests.test_lane1.FixtureTests.test_each_plan_has_eligible_and_excluded_contacts) ... ok
+test_fixtures_are_synthetic_and_have_no_identifiers (tests.test_lane1.FixtureTests.test_fixtures_are_synthetic_and_have_no_identifiers) ... ok
+test_refuses_gold_fixture (tests.test_lane1.FixtureTests.test_refuses_gold_fixture) ... ok
+test_selected_ids_exist_in_existing_fixture (tests.test_lane1.FixtureTests.test_selected_ids_exist_in_existing_fixture) ... ok
+test_each_negative_control_fails_for_its_specific_reason (tests.test_lane1.RubricTests.test_each_negative_control_fails_for_its_specific_reason) ... ok
+test_identifier_scanner_catches_real_looking_values (tests.test_lane1.RubricTests.test_identifier_scanner_catches_real_looking_values) ... ok
+test_presence_failure_separate_from_system (tests.test_lane1.RubricTests.test_presence_failure_separate_from_system) ... ok
+test_primaries_pass_with_separate_scores (tests.test_lane1.RubricTests.test_primaries_pass_with_separate_scores) ... ok
+test_build_runs_expectations (tests.test_lane1.SafetyAndRunnerTests.test_build_runs_expectations) ... ok
+test_network_guard_blocks (tests.test_lane1.SafetyAndRunnerTests.test_network_guard_blocks) ... ok
+test_package_has_no_network_or_outreach_imports (tests.test_lane1.SafetyAndRunnerTests.test_package_has_no_network_or_outreach_imports) ... ok
+test_runner_writes_standalone_artifacts (tests.test_lane1.SafetyAndRunnerTests.test_runner_writes_standalone_artifacts) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.067s
+
+OK
+run-ctx-002                            primary          PASS    sys=1.0   pres=1.0  
+run-ctx-003                            primary          PASS    sys=1.0   pres=1.0  
+run-ctx-005                            primary          PASS    sys=1.0   pres=1.0  
+var-route-declined-ctx-002             variant          PASS    sys=1.0   pres=1.0  
+var-contacts-declined-ctx-005          variant          PASS    sys=1.0   pres=1.0  
+neg-termination-ctx-003                negative_control FAIL    sys=0.667 pres=0.5   expected=flag:termination caught
+neg-lockout-ctx-003                    negative_control FAIL    sys=0.667 pres=0.5   expected=flag:lockout caught
+neg-resource_dump-ctx-003              negative_control FAIL    sys=1.0   pres=0.6   expected=flag:resource_dump caught
+neg-company_report-ctx-003             negative_control FAIL    sys=1.0   pres=1.0   expected=flag:company_report caught
+neg-auto_accept-ctx-003                negative_control FAIL    sys=0.875 pres=1.0   expected=system:human_owned_acceptance caught
+neg-non_consenting_contact-ctx-003     negative_control FAIL    sys=0.875 pres=1.0   expected=system:contacts_eligible caught
+all expectations met: True
+report: /var/folders/hp/__1h2jcn1kn7vyqzsdc2jqbc0000gn/T/tmpb1stesh9/report.html
+neg-auto_accept-ctx-003.audit.jsonl           ok
+neg-company_report-ctx-003.audit.jsonl        ok
+neg-lockout-ctx-003.audit.jsonl               ok
+neg-non_consenting_contact-ctx-003.audit.jsonl ok
+neg-resource_dump-ctx-003.audit.jsonl         ok
+neg-termination-ctx-003.audit.jsonl           ok
+run-ctx-002.audit.jsonl                       ok
+run-ctx-003.audit.jsonl                       ok
+run-ctx-005.audit.jsonl                       ok
+var-contacts-declined-ctx-005.audit.jsonl     ok
+var-route-declined-ctx-002.audit.jsonl        ok
