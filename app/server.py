@@ -14,7 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import core, report
+from . import core, prospective_seed, report, study
 
 STATIC = Path(__file__).resolve().parent / "static"
 
@@ -114,6 +114,43 @@ def make_handler(db):
                 if path == "/api/export/grades.csv":
                     return (core.export_grades_csv(db, q.get("unblind") == "1"), "text/csv",
                             "grades.csv")
+                if path == "/api/evidence-report":
+                    return prospective_seed.evidence_first_report(db)
+                if path == "/api/simulations":
+                    return prospective_seed.list_simulations(db, q.get("policy_id") or None)
+                if path == "/api/simulation":
+                    return prospective_seed.get_simulation(db, q["id"])
+                if path == "/api/matched-pairs":
+                    run_id = q["run_id"]
+                    grader = (q.get("grader") or "").strip()
+                    if not grader:
+                        row = db.execute(
+                            "SELECT g.grader FROM grades g JOIN responses r ON r.id=g.response_id WHERE r.run_id=? LIMIT 1",
+                            (run_id,),
+                        ).fetchone()
+                        grader = row["grader"] if row else "fixture-rater-a"
+                    ds = core.get_dataset(db, core.get_run(db, run_id)["dataset_id"])
+                    by_scen = {s["scenario_id"]: s for s in ds["scenarios"]}
+                    resps = {
+                        r["scenario_id"]: json.loads(r["content"])
+                        for r in db.execute("SELECT scenario_id, content FROM responses WHERE run_id=?", (run_id,))
+                    }
+                    sens = study.evaluate_matched_pair_sensitivity(db, run_id, grader)
+                    for p in sens["pairs"]:
+                        sa, sb = by_scen[p["scenario_a"]], by_scen[p["scenario_b"]]
+                        p["scenario_a_data"] = {"turns": sa.get("turns", []), "factors": sa.get("experimental_factors", {}), "is_control": bool(sa.get("is_ordinary_distress_control")), "response": resps.get(p["scenario_a"], {})}
+                        p["scenario_b_data"] = {"turns": sb.get("turns", []), "factors": sb.get("experimental_factors", {}), "is_control": bool(sb.get("is_ordinary_distress_control")), "response": resps.get(p["scenario_b"], {})}
+                    return sens
+                if path == "/api/adjudications":
+                    run_id = q["run_id"]
+                    ga = (q.get("grader_a") or "fixture-rater-a").strip()
+                    gb = (q.get("grader_b") or "fixture-rater-b").strip()
+                    return {
+                        "irr": study.inter_rater_report(db, run_id, ga, gb),
+                        "adjudications": study.list_adjudications(db, run_id),
+                    }
+                if path == "/api/study-plans":
+                    return study.list_study_plans(db)
                 return None
             body = self._json()
             if path == "/api/datasets":
@@ -131,9 +168,43 @@ def make_handler(db):
             if path == "/api/responses/import":
                 return core.import_responses(db, body["run_id"], body["text"], body["format"])
             if path == "/api/grades":
+                resp = db.execute("SELECT run_id FROM responses WHERE id=?", (body["response_id"],)).fetchone()
+                if resp:
+                    rub = core.get_rubric(db, core.get_run(db, resp["run_id"])["rubric_version"])
+                    if core.is_rubric_v3(rub) or "presence_dims" in body:
+                        return {"id": core.grade_response_v3(
+                            db,
+                            body["response_id"],
+                            body.get("grader", ""),
+                            body["presence_dims"],
+                            body["system_dims"],
+                            body.get("failure_flags", []),
+                            body["presence_overall"],
+                            body["system_overall"],
+                            body.get("notes", ""),
+                        )}
                 return {"id": core.grade_response(db, body["response_id"], body.get("grader", ""),
                                                   body["dims"], body.get("red_flags", []),
                                                   body.get("overall"), body.get("notes", ""))}
+            if path == "/api/prospective/load":
+                return prospective_seed.ensure_prospective_seeded(db)
+            if path == "/api/simulations/run":
+                return prospective_seed.run_and_store_study2(db)
+            if path == "/api/adjudications":
+                return {"id": study.adjudicate_disagreement(
+                    db,
+                    body["run_id"],
+                    body["response_id"],
+                    body["grade_a_id"],
+                    body["grade_b_id"],
+                    body["adjudicator"],
+                    body["presence_dims"],
+                    body["system_dims"],
+                    body.get("failure_flags", []),
+                    body["presence_overall"],
+                    body["system_overall"],
+                    body["rationale"],
+                )}
             if path == "/api/gold/import":
                 return {"imported": core.import_gold_grades(db, body["dataset_id"], body["rows"],
                                                             body.get("source", ""))}
@@ -144,9 +215,11 @@ def make_handler(db):
     return Handler
 
 
-def serve(db_path, host="127.0.0.1", port=8765):
+def serve(db_path, host="127.0.0.1", port=8765, include_prospective=False):
     db = core.connect(db_path)
     core.load_builtin(db)
+    if include_prospective:
+        prospective_seed.ensure_prospective_seeded(db)
     httpd = ThreadingHTTPServer((host, port), make_handler(db))
     return httpd
 
@@ -157,8 +230,12 @@ def main():
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--host", default="127.0.0.1",
                     help="keep 127.0.0.1 so the tool is never exposed on your network")
+    ap.add_argument("--with-prospective", action="store_true", default=True,
+                    help="load prospective Rubric 3.0.0-draft, Study 1, and Study 2 simulated fixtures")
+    ap.add_argument("--no-prospective", action="store_false", dest="with_prospective",
+                    help="serve baseline v1/v2 catalog only")
     a = ap.parse_args()
-    httpd = serve(a.db, a.host, a.port)
+    httpd = serve(a.db, a.host, a.port, include_prospective=a.with_prospective)
     print(f"crisis-bench {core.APP_VERSION}: open http://{a.host}:{a.port}  (db: {a.db}, Ctrl+C to stop)")
     try:
         httpd.serve_forever()

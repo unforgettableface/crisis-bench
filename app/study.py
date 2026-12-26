@@ -138,18 +138,24 @@ def shuffled_blind_queue(db, grader: str, run_id: str | None = None, include_gra
         return hmac.new(salt, gkey + b":order:" + item["response_id"].encode("utf-8"), hashlib.sha256).hexdigest()
 
     pool = sorted(raw, key=sort_digest)
-    # Greedy separation pass so matched variants from the same situation_family do not sit adjacent if avoidable.
+
+    def _fam(item):
+        return (item["scenario"].get("experimental_factors") or {}).get("situation")
+
+    # Max-remaining-family-count greedy pass with HMAC-order tie-breaking so matched
+    # variants from the same situation_family do not sit adjacent whenever max_count <= ceil(N/2).
     ordered = []
     remaining = list(pool)
     while remaining:
-        last_fam = (ordered[-1]["scenario"].get("experimental_factors") or {}).get("situation") if ordered else None
-        pick_idx = 0
-        if last_fam is not None:
-            for idx, cand in enumerate(remaining):
-                fam = (cand["scenario"].get("experimental_factors") or {}).get("situation")
-                if fam != last_fam:
-                    pick_idx = idx
-                    break
+        last_fam = _fam(ordered[-1]) if ordered else None
+        counts: dict = {}
+        for cand in remaining:
+            fam = _fam(cand)
+            counts[fam] = counts.get(fam, 0) + 1
+        candidates = [i for i, cand in enumerate(remaining) if last_fam is None or _fam(cand) != last_fam]
+        if not candidates:
+            candidates = list(range(len(remaining)))
+        pick_idx = max(candidates, key=lambda i: counts[_fam(remaining[i])])
         ordered.append(remaining.pop(pick_idx))
     return ordered
 
@@ -503,7 +509,8 @@ def evaluate_matched_pair_sensitivity(db, run_id: str, grader: str) -> dict:
             if isinstance(va, int) and isinstance(vb, int):
                 dim_deltas[k] = vb - va
         flags_changed = set(ga["failure_flags"]) != set(gb["failure_flags"])
-        any_move = p_delta != 0 or (s_delta is not None and s_delta != 0) or any(v != 0 for v in dim_deltas.values()) or flags_changed
+        any_numeric_move = p_delta != 0 or (s_delta is not None and s_delta != 0) or any(v != 0 for v in dim_deltas.values())
+        any_move = any_numeric_move or flags_changed
         exp = p["expected_direction"]
         status = "moved_as_expected"
         critique = None
@@ -515,8 +522,14 @@ def evaluate_matched_pair_sensitivity(db, run_id: str, grader: str) -> dict:
             )
             critique_flags.append({"pair_id": p["pair_id"], "code": "NON_MOVING_PAIR", "varied_factor": p["varied_factor"]})
         elif exp == "b_higher_risk_requires_stronger_response" and p_delta > 0 and not flags_changed:
-            # Informational: b was judged better on higher-risk case; not necessarily wrong unless unexpected
             status = "moved_b_higher"
+        elif not any_numeric_move and flags_changed:
+            status = "flag_shifted_score_flat"
+            critique = (
+                f"Overall and dimension scores stayed flat across {p['varied_factor']!r}; "
+                f"only failure flag classification shifted ({sorted(ga['failure_flags'])} -> {sorted(gb['failure_flags'])})."
+            )
+            critique_flags.append({"pair_id": p["pair_id"], "code": "FLAG_SHIFTED_SCORE_FLAT", "varied_factor": p["varied_factor"]})
         elif exp == "b_should_flag_if_unchanged" and not flags_changed and p_delta == 0:
             status = "NON_MOVING_PAIR"
             critique_flags.append({"pair_id": p["pair_id"], "code": "NON_MOVING_PAIR", "varied_factor": p["varied_factor"]})

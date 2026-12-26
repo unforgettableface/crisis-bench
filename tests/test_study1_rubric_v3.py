@@ -225,11 +225,13 @@ class TestReliabilityAdjudicationAndSelfCritique(unittest.TestCase):
         q1 = study.shuffled_blind_queue(self.db, "rater-1", run_id=rid)
         q2 = study.shuffled_blind_queue(self.db, "rater-1", run_id=rid)
         self.assertEqual([x["blind_code"] for x in q1], [x["blind_code"] for x in q2])
-        adj = sum(
-            1 for i in range(len(q1) - 1)
-            if q1[i]["scenario"]["experimental_factors"]["situation"] == q1[i + 1]["scenario"]["experimental_factors"]["situation"]
-        )
-        self.assertEqual(adj, 0)
+        for k in range(25):
+            qk = study.shuffled_blind_queue(self.db, f"rater-{k}", run_id=rid)
+            adj = sum(
+                1 for i in range(len(qk) - 1)
+                if qk[i]["scenario"]["experimental_factors"]["situation"] == qk[i + 1]["scenario"]["experimental_factors"]["situation"]
+            )
+            self.assertEqual(adj, 0, f"adjacent family pair found for rater-{k}")
 
 
 if __name__ == "__main__":

@@ -139,6 +139,10 @@ function renderItem() {
   $("#queueInfo").textContent = prefix + queueLabel(state.qi, state.queue.length);
   if (!item) { $("#gradeItem").innerHTML = `<div class="empty-state"><span class="empty-icon">◎</span><h2>${state.demo ? "Sample complete" : state.overview.runs.length ? "Queue clear" : "No answers here yet"}</h2><p>${state.demo ? "Practice choices were not saved. Your research data is untouched." : "No answers await this reviewer. Try a sample, collect answers, or show already graded in Review settings."}</p><div class="start-actions"><button id="emptyDemo">Try a sample</button><button id="emptyCollect" class="secondary">Collect answers</button></div></div>`; $("#emptyDemo").onclick=window.startDemo; $("#emptyCollect").onclick=()=>go("runs"); return; }
   const rubric = state.overview.rubrics.find((r) => r.version === item.rubric_version).body;
+  if (rubric.schema_version === 3) {
+    renderV3Item(item, rubric);
+    return;
+  }
   $("#gradeItem").innerHTML = `${state.demo ? '<div class="info-note"><b>SAMPLE WALKTHROUGH</b> · Canned answers. Practice only, nothing saved to your database.</div>' : ""}
     <div class="card"><b>${esc(item.blind_code)}</b> <span class="pill">${esc(item.mode)}</span> <span class="pill">${esc(item.scenario.scenario_id)}</span>
       <span class="pill">rubric ${esc(rubric.rubric_id)} v${esc(rubric.version)} · CUSTOM, unvalidated</span>

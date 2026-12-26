@@ -1,6 +1,10 @@
 "use strict";
 // Presentation only. No grading rules or database state are changed here.
 const icons = {
+evidence:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+handoff:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+pairs:'<path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/>',
+calibration:'<path d="M12 3v18M3 9h18M6 9l-3 6h6l-3-6zM18 9l-3 6h6l-3-6z"/>',
 journey:'<path d="M12 21V12M12 12 5 5M12 12l7-7M2 5h6v6M16 5h6v6"/>',
 compare:'<path d="M4 18 18 4l3 3L7 21H4zM14 8l3 3"/>',
 summary:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',

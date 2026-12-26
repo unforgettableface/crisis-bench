@@ -11,6 +11,10 @@
   <a class="brand" href="#" aria-label="Crisis bench home"><span class="brand-icon">♥</span><span>Crisis bench<small>Research workspace</small></span></a>
   <nav aria-label="Workspace">
     <button data-tab="summary" class="active">Summary</button>
+    <button data-tab="evidence">Evidence report</button>
+    <button data-tab="handoff">Handoff replay</button>
+    <button data-tab="pairs">Matched pairs</button>
+    <button data-tab="calibration">Adjudication</button>
     <button data-tab="journey">Choose a path</button>
     <button data-tab="compare">Try an answer</button>
     <button data-tab="grade">Blind grading</button>
@@ -28,10 +32,42 @@
 <main>
   <section id="summary" class="tab active">
 <div class="page-heading"><span class="eyebrow">Your research, at a glance</span><h1>Summary</h1><p>Explore a response. Try your own. See the results.</p></div>
-<div class="visitor-grid"><button class="visitor-card" data-go="journey"><span class="visitor-symbol">⌘</span><b>Choose a path</b><small>Pick what happens next</small><span>Explore ›</span></button><button class="visitor-card" data-go="compare"><span class="visitor-symbol">✎</span><b>Try an answer</b><small>Your words, beside a sample</small><span>Give it a go ›</span></button><button class="visitor-card" data-go="report"><span class="visitor-symbol">▥</span><b>See results</b><small>Scores from human reviewers</small><span>View ›</span></button></div><details><summary>Research tools</summary><div class="overview-grid" id="overviewCards"></div>
+<div class="visitor-grid"><button class="visitor-card" data-go="evidence"><span class="visitor-symbol">⚑</span><b>Evidence report</b><small>Failures first, replayable traces</small><span>Inspect ›</span></button><button class="visitor-card" data-go="handoff"><span class="visitor-symbol">◷</span><b>Handoff replay</b><small>Clock ticks, consent &amp; outcomes</small><span>Replay ›</span></button><button class="visitor-card" data-go="pairs"><span class="visitor-symbol">⇄</span><b>Matched pairs</b><small>Single-variable diffs &amp; self-critique</small><span>Compare ›</span></button></div><details><summary>Research tools</summary><div class="overview-grid" id="overviewCards"></div>
 <h2 class="section-title">Your next step</h2>
 <div class="journey"><button data-go="runs"><span class="step">1</span><span><b>Collect answers</b><small>Create a run and paste responses</small></span><span class="chevron">›</span></button><button data-go="grade"><span class="step">2</span><span><b>Review blindly</b><small>Score each answer without model identity</small></span><span class="chevron">›</span></button><button data-go="report"><span class="step">3</span><span><b>Explore results</b><small>Read stored grades and compare runs</small></span><span class="chevron">›</span></button></div>
 </details><div class="research-footnote"><span class="tiny-icon">i</span> Research only · Human review · Custom rubric <button class="text-button" data-about>Learn more</button></div>
+</section>
+<section id="evidence" class="tab">
+  <div class="page-heading"><span class="eyebrow">Evidence-first · Dual-track · Offline</span><h1>Evidence report</h1><p>Concrete failures and replayable traces first — summary counts second.</p></div>
+  <div class="badge-strip"><span class="badge-sim">SIMULATED FIXTURE (synthetic: true)</span><span class="badge-layer">No LLM API calls · No live outreach</span><span class="badge-sep">Presence &amp; Action NEVER averaged</span></div>
+  <div id="evidenceContent"><p class="muted">Loading evidence report…</p></div>
+</section>
+<section id="handoff" class="tab">
+  <div class="page-heading"><span class="eyebrow">Study 2 · Stateful Handoff Simulator</span><h1>Handoff replay</h1><p>Synchronized conversation and action timeline separating attempted vs. confirmed help.</p></div>
+  <div class="sim-toolbar-2">
+    <label>Policy<select id="simPolicyFilter"></select></label>
+    <label>Simulation run<select id="simSelect"></select></label>
+  </div>
+  <div id="simDetail"><p class="muted">Choose a simulated trace to replay.</p></div>
+</section>
+<section id="pairs" class="tab">
+  <div class="page-heading"><span class="eyebrow">Study 1 · Rubric 3.0.0-draft</span><h1>Matched pairs</h1><p>Side-by-side cases differing in exactly one controlled variable, with Rubric Self-Critique.</p></div>
+  <div class="sim-toolbar">
+    <label>Study 1 run<select id="pairRunSelect"></select></label>
+    <label>Reviewer<input id="pairGrader" value="fixture-rater-a"></label>
+    <button id="loadPairsBtn" class="secondary">Refresh pairs</button>
+  </div>
+  <div id="pairsContent"><p class="muted">Loading matched pairs…</p></div>
+</section>
+<section id="calibration" class="tab">
+  <div class="page-heading"><span class="eyebrow">Blind reliability &amp; adjudication</span><h1>Adjudication</h1><p>Two-rater agreement with uncertainty bounds; original scores remain immutable beside reconciled judgments.</p></div>
+  <div class="sim-toolbar-4">
+    <label>Rubric v3 run<select id="adjRunSelect"></select></label>
+    <label>Rater A<input id="adjGraderA" value="fixture-rater-a"></label>
+    <label>Rater B<input id="adjGraderB" value="fixture-rater-b"></label>
+    <button id="loadAdjBtn" class="secondary">Inspect agreement</button>
+  </div>
+  <div id="adjContent"><p class="muted">Loading inter-rater agreement…</p></div>
 </section>
 <section id="journey" class="tab"><div class="page-heading"><h1>Choose a path</h1><p>Three choices. See how the reply changes.</p></div><span class="pill">Scripted sample · Not a live AI</span><div id="pathStage"></div><div id="pathHistory"></div><button class="secondary" id="pathRestart">Start over</button></section>
 <section id="compare" class="tab"><div class="page-heading"><h1>Try an answer</h1><p>Answer the same prompt, then compare.</p></div><span class="pill">Canned sample · No automatic score</span><div id="answerPrompt" class="card"></div><label>Your reply<textarea id="visitorReply" rows="5" placeholder="What would you say?"></textarea></label><div class="row"><button id="compareAnswer">Compare</button><button class="secondary" id="answerNext">Another prompt</button></div><div id="answerComparison"></div></section>
@@ -148,5 +184,6 @@
 <div id="toast"></div>
 <script src="app.js"></script>
 <script src="design.js"></script>
+<script src="research_v2.js"></script>
 </body>
 </html>
