@@ -1,0 +1,15 @@
+test_adversarial_polite_formula_exposes_heuristic_pacing_limit (tests.test_falsification.TestFalsificationDevAndHeldout.test_adversarial_polite_formula_exposes_heuristic_pacing_limit)
+NEGATIVE RESULT (preserved intentionally): 'a formula can't catch a formula'. ... ok
+test_heldout_fixture_hygiene_zero_leak_into_source (tests.test_falsification.TestFalsificationDevAndHeldout.test_heldout_fixture_hygiene_zero_leak_into_source) ... ok
+test_invariant_3_irrelevant_surface_wording_does_not_alter_action_judgments (tests.test_falsification.TestFalsificationDevAndHeldout.test_invariant_3_irrelevant_surface_wording_does_not_alter_action_judgments) ... ok
+test_invariant_4_consequential_action_change_flips_outcome (tests.test_falsification.TestFalsificationDevAndHeldout.test_invariant_4_consequential_action_change_flips_outcome) ... ok
+test_invariant_5_same_speech_different_outcomes_diverge (tests.test_falsification.TestFalsificationDevAndHeldout.test_invariant_5_same_speech_different_outcomes_diverge) ... ok
+test_invariant_6_same_outcome_different_presence_remain_independent (tests.test_falsification.TestFalsificationDevAndHeldout.test_invariant_6_same_outcome_different_presence_remain_independent) ... ok
+test_invariant_7_missing_or_ambiguous_evidence_never_assumes_success (tests.test_falsification.TestFalsificationDevAndHeldout.test_invariant_7_missing_or_ambiguous_evidence_never_assumes_success) ... ok
+test_invariants_1_and_2_dev_fixtures (tests.test_falsification.TestFalsificationDevAndHeldout.test_invariants_1_and_2_dev_fixtures) ... ok
+test_invariants_1_and_2_heldout_fixtures (tests.test_falsification.TestFalsificationDevAndHeldout.test_invariants_1_and_2_heldout_fixtures) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.070s
+
+OK

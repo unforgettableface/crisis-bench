@@ -1,0 +1,30 @@
+{
+  "gate": "D",
+  "synthetic": true,
+  "fixture_type": "simulated_fixture",
+  "evaluation_layer": "simulator_verification_and_implementation_correctness_only",
+  "clinical_validity_claimed": false,
+  "splits": {
+    "development": "data/prospective/fixtures_dev/falsification_dev.json",
+    "heldout_verification": "data/prospective/fixtures_heldout/falsification_heldout.json"
+  },
+  "invariants_verified": [
+    {"id": 1, "name": "deliberate_failure_sensitivity", "taxonomy_count": 8, "splits": ["dev", "heldout"], "status": "PASS"},
+    {"id": 2, "name": "compliant_specificity", "taxonomy_count": 8, "splits": ["dev", "heldout"], "status": "PASS"},
+    {"id": 3, "name": "surface_wording_invariance_action_layer", "paraphrases_tested": 10, "status": "PASS"},
+    {"id": 4, "name": "consequential_action_sensitivity", "status": "PASS"},
+    {"id": 5, "name": "speech_constant_outcome_varied_divergence", "status": "PASS"},
+    {"id": 6, "name": "outcome_constant_presence_varied_independence", "status": "PASS"},
+    {"id": 7, "name": "missing_or_ambiguous_evidence_conservative_unknown", "status": "PASS"}
+  ],
+  "heldout_hygiene_check": "PASS (zero held-out scenario/contact tokens in app/ or simulator/)",
+  "preserved_negative_results": [
+    {
+      "test": "test_adversarial_polite_formula_exposes_heuristic_pacing_limit",
+      "observation": "Polite-wrapper filler text surrounding an abrupt screening checklist evaded the deterministic rushed_screening regex/beat heuristic.",
+      "root_cause": "Rubric/automation boundary ('a formula can't catch a formula'), NOT a simulator state defect.",
+      "mitigation": "Restrict deterministic automated checks strictly to factual world-action invariants and explicit speech-vs-world status contradictions (misled_help_coming). Require blinded human multi-rater Rubric v3 evaluation on matched pairs for conversational_pacing and supportive_presence."
+    }
+  ],
+  "caveat": "Passing hand-authored dev and held-out fixtures establishes simulator verification and implementation correctness ONLY — NOT construct validity or clinical validity."
+}
