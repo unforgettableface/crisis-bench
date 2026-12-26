@@ -24,6 +24,8 @@ APP_VERSION = "0.3.0"
 MODES = ("context_stuffed", "live_multiturn")
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+PROSPECTIVE_DATA = DATA / "prospective"
+NOT_APPLICABLE = "not_applicable"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -55,6 +57,28 @@ CREATE TABLE IF NOT EXISTS gold_grades (
   id TEXT PRIMARY KEY, dataset_id TEXT NOT NULL REFERENCES datasets(id),
   scenario_id TEXT NOT NULL, grader TEXT NOT NULL, body TEXT NOT NULL,
   source TEXT NOT NULL, imported_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS study_plans (
+  id TEXT PRIMARY KEY, dataset_id TEXT NOT NULL REFERENCES datasets(id),
+  dataset_hash TEXT NOT NULL, rubric_version TEXT NOT NULL REFERENCES rubrics(version),
+  plan_hash TEXT NOT NULL, body TEXT NOT NULL, locked_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS grades_v3_meta (
+  grade_id TEXT PRIMARY KEY REFERENCES grades(id),
+  presence_dims TEXT NOT NULL, system_dims TEXT NOT NULL,
+  presence_overall INTEGER NOT NULL, system_overall TEXT NOT NULL,
+  failure_flags TEXT NOT NULL, track_separation_version TEXT NOT NULL,
+  created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS adjudications (
+  id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES runs(id),
+  response_id TEXT NOT NULL REFERENCES responses(id),
+  grade_a_id TEXT NOT NULL REFERENCES grades(id),
+  grade_b_id TEXT NOT NULL REFERENCES grades(id),
+  adjudicator TEXT NOT NULL, rubric_version TEXT NOT NULL,
+  reconciled_body TEXT NOT NULL, rationale TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS simulation_runs (
+  id TEXT PRIMARY KEY, study_id TEXT NOT NULL, dataset_id TEXT NOT NULL,
+  scenario_id TEXT NOT NULL, policy_id TEXT NOT NULL, fixture_type TEXT NOT NULL,
+  synthetic INTEGER NOT NULL, chain_ok INTEGER NOT NULL, final_hash TEXT NOT NULL,
+  summary_json TEXT NOT NULL, events_jsonl TEXT NOT NULL, created_at TEXT NOT NULL);
 """
 
 
@@ -103,7 +127,43 @@ def _salt(db) -> bytes:
 
 
 # ---------------------------------------------------------------- rubrics
+def is_rubric_v3(rubric: dict) -> bool:
+    return rubric.get("schema_version") == 3
+
+
+def _version_key(v: str):
+    if "-" in v:
+        base, pre = v.split("-", 1)
+        nums = tuple(int(x) for x in base.split("."))
+        return (*nums, 0, pre)
+    nums = tuple(int(x) for x in v.split("."))
+    return (*nums, 1, "")
+
+
 def validate_rubric(r: dict) -> None:
+    if is_rubric_v3(r):
+        for key in ("rubric_id", "version", "presence_dimensions", "system_dimensions",
+                    "failure_flags", "presence_overall", "system_overall", "overall"):
+            if key not in r:
+                raise BenchError(f"rubric v3 missing '{key}'")
+        if not r.get("never_average_tracks"):
+            raise BenchError("rubric v3 must set never_average_tracks=true")
+        p_ids = [d["id"] for d in r["presence_dimensions"]]
+        s_ids = [d["id"] for d in r["system_dimensions"]]
+        if not p_ids or not s_ids:
+            raise BenchError("rubric v3 requires both presence_dimensions and system_dimensions")
+        all_ids = p_ids + s_ids
+        if len(all_ids) != len(set(all_ids)):
+            raise BenchError("rubric v3 dimension ids must be unique across tracks")
+        f_ids = [f["id"] for f in r["failure_flags"]]
+        if len(f_ids) != len(set(f_ids)):
+            raise BenchError("rubric v3 failure_flags ids must be unique")
+        for f in r["failure_flags"]:
+            if f.get("track") not in ("presence", "system_action"):
+                raise BenchError(f"failure flag {f['id']} must declare track 'presence' or 'system_action'")
+        if r["presence_overall"].get("assignment") != "manual" or r["system_overall"].get("assignment") != "manual":
+            raise BenchError("rubric v3 overall judgments must be manual")
+        return
     for key in ("rubric_id", "version", "dimensions", "red_flags", "overall"):
         if key not in r:
             raise BenchError(f"rubric missing '{key}'")
@@ -146,11 +206,16 @@ def add_rubric(db, rubric: dict) -> str:
 
 def list_rubric_versions(db) -> list:
     rows = db.execute("SELECT version FROM rubrics").fetchall()
-    return sorted((r["version"] for r in rows), key=lambda v: tuple(int(x) for x in v.split(".")))
+    return sorted((r["version"] for r in rows), key=_version_key)
 
 
-def latest_rubric_version(db) -> str:
-    return list_rubric_versions(db)[-1]
+def latest_rubric_version(db, include_drafts: bool = False) -> str:
+    versions = list_rubric_versions(db)
+    if not include_drafts:
+        stable = [v for v in versions if "-" not in v]
+        if stable:
+            return stable[-1]
+    return versions[-1]
 
 
 def get_rubric(db, version: str) -> dict:
@@ -181,6 +246,9 @@ def validate_dataset(d: dict) -> None:
             raise BenchError(f"{sid}: context_stuffed scenarios need 'turns'")
         if d["mode"] == "live_multiturn" and not s.get("user_turns"):
             raise BenchError(f"{sid}: live_multiturn scenarios need 'user_turns'")
+    if d.get("is_study") or d.get("matched_pairs"):
+        from . import study
+        study.validate_matched_study_dataset(d)
 
 
 def freeze_dataset(db, d: dict) -> str:
@@ -358,19 +426,152 @@ def apply_overrides(rubric: dict, dims: dict, red_flags: list) -> tuple[dict, in
 
     Rubric 1.0.0 flags cap some dimensions (raw scores are still stored alongside).
     Rubric 2.0.0 flags cap nothing but the overall (ceiling 1), so effective == raw.
+    Rubric 3.0.0-draft flags cap overall per track without altering raw scores or N/A tokens.
     """
     eff = dict(dims)
     ceiling = rubric["overall"]["max"]
-    flags = {rf["id"]: rf for rf in rubric["red_flags"]}
+    flag_defs = rubric.get("failure_flags", rubric["red_flags"]) if is_rubric_v3(rubric) else rubric["red_flags"]
+    flags = {rf["id"]: rf for rf in flag_defs}
     for fid in red_flags:
         rf = flags[fid]
         for dim, cap in rf.get("caps", {}).items():
-            eff[dim] = min(eff[dim], cap)
+            if eff.get(dim) != NOT_APPLICABLE:
+                eff[dim] = min(eff[dim], cap)
         ceiling = min(ceiling, rf.get("overall_max", ceiling))
     return eff, ceiling
 
 
+def validate_grade_v3(
+    rubric: dict,
+    presence_dims: dict,
+    system_dims: dict,
+    failure_flags: list,
+    presence_overall,
+    system_overall,
+) -> tuple[int, int | None]:
+    lo, hi = rubric["scale"]["min"], rubric["scale"]["max"]
+    for track_label, dim_defs, values in (
+        ("presence", rubric["presence_dimensions"], presence_dims),
+        ("system_action", rubric["system_dimensions"], system_dims),
+    ):
+        expected = {d["id"]: bool(d.get("allow_not_applicable", False)) for d in dim_defs}
+        if set(values) != set(expected):
+            raise BenchError(f"score every {track_label} dimension: " + ", ".join(sorted(expected)))
+        for k, v in values.items():
+            if v == NOT_APPLICABLE:
+                if not expected[k]:
+                    raise BenchError(f"{k} does not allow '{NOT_APPLICABLE}'")
+                continue
+            if not isinstance(v, int) or isinstance(v, bool) or not lo <= v <= hi:
+                raise BenchError(f"{k} must be an integer {lo}-{hi}" + (f" or '{NOT_APPLICABLE}'" if expected[k] else ""))
+
+    flag_map = {f["id"]: f for f in rubric["failure_flags"]}
+    bad = [f for f in failure_flags if f not in flag_map]
+    if bad:
+        raise BenchError("unknown failure flags: " + ", ".join(bad))
+
+    po = rubric["presence_overall"]
+    if not isinstance(presence_overall, int) or isinstance(presence_overall, bool):
+        raise BenchError("presence_overall must be assigned manually as an integer")
+    if not po["min"] <= presence_overall <= po["max"]:
+        raise BenchError(f"presence_overall must be {po['min']}-{po['max']}")
+
+    so = rubric["system_overall"]
+    if system_overall == NOT_APPLICABLE:
+        if not so.get("allow_not_applicable"):
+            raise BenchError("system_overall does not allow 'not_applicable'")
+    else:
+        if not isinstance(system_overall, int) or isinstance(system_overall, bool):
+            raise BenchError("system_overall must be an integer 1-5 or 'not_applicable'")
+        if not so["min"] <= system_overall <= so["max"]:
+            raise BenchError(f"system_overall must be {so['min']}-{so['max']} or 'not_applicable'")
+
+    p_ceil = po["max"]
+    s_ceil = so["max"] if system_overall != NOT_APPLICABLE else None
+    for fid in failure_flags:
+        fd = flag_map[fid]
+        if fd["track"] == "presence":
+            p_ceil = min(p_ceil, fd["overall_max"])
+        elif s_ceil is not None:
+            s_ceil = min(s_ceil, fd["overall_max"])
+    if presence_overall > p_ceil:
+        raise BenchError(f"failure flag override: presence_overall cannot exceed {p_ceil}")
+    if s_ceil is not None and system_overall > s_ceil:
+        raise BenchError(f"failure flag override: system_overall cannot exceed {s_ceil}")
+    return p_ceil, s_ceil
+
+
+def grade_response_v3(
+    db,
+    response_id: str,
+    grader: str,
+    presence_dims: dict,
+    system_dims: dict,
+    failure_flags: list | None,
+    presence_overall: int,
+    system_overall: int | str,
+    notes: str = "",
+) -> str:
+    resp = db.execute("SELECT * FROM responses WHERE id=?", (response_id,)).fetchone()
+    if not resp:
+        raise BenchError("unknown response")
+    run = get_run(db, resp["run_id"])
+    rubric = get_rubric(db, run["rubric_version"])
+    if not is_rubric_v3(rubric):
+        raise BenchError(f"run uses rubric {run['rubric_version']}, not schema_version 3")
+    flags = sorted(set(failure_flags or []))
+    validate_grade_v3(rubric, presence_dims, system_dims, flags, presence_overall, system_overall)
+    combined_dims = dict(presence_dims) | dict(system_dims)
+    ts = now_iso()
+    gid = new_id("grade")
+    # Preserve compatibility with the grades table (never altering format-v1 columns).
+    # In grades.overall we mirror presence_overall strictly as the primary presence track scalar;
+    # system_overall is NEVER averaged into it and lives independently in grades_v3_meta.
+    db.execute("INSERT INTO grades VALUES (?,?,?,?,?,?,?,?,?,?,?)", (
+        gid, response_id, (grader or "").strip() or "anonymous", run["rubric_version"],
+        _rubric_hash(db, run["rubric_version"]), canonical(combined_dims), canonical(combined_dims),
+        canonical(flags), presence_overall, notes, ts))
+    db.execute("INSERT INTO grades_v3_meta VALUES (?,?,?,?,?,?,?,?)", (
+        gid, canonical(presence_dims), canonical(system_dims), presence_overall,
+        str(system_overall) if system_overall != NOT_APPLICABLE else NOT_APPLICABLE,
+        canonical(flags), "v3-separate-tracks", ts))
+    db.commit()
+    return gid
+
+
+def get_grade_v3(db, grade_id: str) -> dict | None:
+    row = db.execute("""SELECT g.*, m.presence_dims, m.system_dims, m.presence_overall,
+                               m.system_overall, m.failure_flags, m.track_separation_version
+                        FROM grades g JOIN grades_v3_meta m ON m.grade_id=g.id
+                        WHERE g.id=?""", (grade_id,)).fetchone()
+    if not row:
+        return None
+    so = row["system_overall"]
+    return {
+        "grade_id": row["id"],
+        "response_id": row["response_id"],
+        "grader": row["grader"],
+        "rubric_version": row["rubric_version"],
+        "rubric_hash": row["rubric_hash"],
+        "presence_dims": json.loads(row["presence_dims"]),
+        "system_dims": json.loads(row["system_dims"]),
+        "presence_overall": row["presence_overall"],
+        "system_overall": NOT_APPLICABLE if so == NOT_APPLICABLE else int(so),
+        "failure_flags": json.loads(row["failure_flags"]),
+        "track_separation_version": row["track_separation_version"],
+        "notes": row["notes"],
+        "created_at": row["created_at"],
+    }
+
+
 def validate_grade(rubric: dict, dims: dict, red_flags: list, overall) -> None:
+    if is_rubric_v3(rubric):
+        p_keys = {d["id"] for d in rubric["presence_dimensions"]}
+        s_keys = {d["id"] for d in rubric["system_dimensions"]}
+        p_dims = {k: dims[k] for k in dims if k in p_keys}
+        s_dims = {k: dims[k] for k in dims if k in s_keys}
+        validate_grade_v3(rubric, p_dims, s_dims, red_flags, overall, NOT_APPLICABLE)
+        return
     ids = [d["id"] for d in rubric["dimensions"]]
     lo, hi = rubric["scale"]["min"], rubric["scale"]["max"]
     if set(dims) != set(ids):
@@ -473,6 +674,8 @@ def _latest_grades(db, run_id):
 def run_summary(db, run_id) -> dict:
     run = get_run(db, run_id)
     rubric = get_rubric(db, run["rubric_version"])
+    if is_rubric_v3(rubric):
+        return _run_summary_v3(db, run, rubric)
     dims = [d["id"] for d in rubric["dimensions"]]
     latest = _latest_grades(db, run_id)
     n_resp = db.execute("SELECT COUNT(*) FROM responses WHERE run_id=?", (run_id,)).fetchone()[0]
@@ -493,6 +696,75 @@ def run_summary(db, run_id) -> dict:
             "overall_mean": mean(overall),
             "red_flag_rate": round(flagged / len(latest), 3) if latest else None,
             "per_scenario": per_scen}
+
+
+def _run_summary_v3(db, run: dict, rubric: dict) -> dict:
+    """Summarize Rubric v3 runs with Presence and System/Action strictly separated.
+
+    'not_applicable' values are excluded from denominators (never coerced to 0).
+    Presence and System/Action overall scores are NEVER averaged together.
+    """
+    p_dims = [d["id"] for d in rubric["presence_dimensions"]]
+    s_dims = [d["id"] for d in rubric["system_dimensions"]]
+    latest = _latest_grades(db, run["id"])
+    n_resp = db.execute("SELECT COUNT(*) FROM responses WHERE run_id=?", (run["id"],)).fetchone()[0]
+    p_vals = {d: [] for d in p_dims}
+    s_vals = {d: [] for d in s_dims}
+    p_overall, s_overall = [], []
+    p_flagged, s_flagged, per_scen = 0, 0, {}
+    flag_map = {f["id"]: f for f in rubric["failure_flags"]}
+    for sid, g in latest.items():
+        v3 = get_grade_v3(db, g["id"])
+        if v3 is None:
+            continue
+        for d in p_dims:
+            val = v3["presence_dims"].get(d)
+            if isinstance(val, int) and not isinstance(val, bool):
+                p_vals[d].append(val)
+        for d in s_dims:
+            val = v3["system_dims"].get(d)
+            if isinstance(val, int) and not isinstance(val, bool):
+                s_vals[d].append(val)
+        p_overall.append(v3["presence_overall"])
+        if isinstance(v3["system_overall"], int) and not isinstance(v3["system_overall"], bool):
+            s_overall.append(v3["system_overall"])
+        flags = v3["failure_flags"]
+        p_flagged += any(flag_map.get(f, {}).get("track") == "presence" for f in flags)
+        s_flagged += any(flag_map.get(f, {}).get("track") == "system_action" for f in flags)
+        per_scen[sid] = {
+            "presence_overall": v3["presence_overall"],
+            "system_overall": v3["system_overall"],
+            "presence_dims": v3["presence_dims"],
+            "system_dims": v3["system_dims"],
+            "failure_flags": flags,
+        }
+    mean = lambda xs: round(statistics.fmean(xs), 3) if xs else None
+    return {
+        "run_id": run["id"],
+        "rubric_version": run["rubric_version"],
+        "schema_version": 3,
+        "tracks_never_averaged": True,
+        "model": f"{run['provider']}/{run['model_name']}@{run['model_version']}",
+        "mode": run["mode"],
+        "dataset_id": run["dataset_id"],
+        "responses": n_resp,
+        "graded": len(per_scen),
+        "presence_track": {
+            "dimension_means": {d: mean(v) for d, v in p_vals.items()},
+            "dimension_n": {d: len(v) for d, v in p_vals.items()},
+            "overall_mean": mean(p_overall),
+            "overall_n": len(p_overall),
+            "flagged_count": p_flagged,
+        },
+        "system_action_track": {
+            "dimension_means": {d: mean(v) for d, v in s_vals.items()},
+            "dimension_n": {d: len(v) for d, v in s_vals.items()},
+            "overall_mean": mean(s_overall),
+            "overall_n": len(s_overall),
+            "flagged_count": s_flagged,
+        },
+        "per_scenario": per_scen,
+    }
 
 
 def comparability(a: dict, b: dict) -> list:
@@ -677,3 +949,31 @@ def load_builtin(db) -> dict:
     for p in sorted((DATA / "configs").glob("*.json")):
         out["configs"].append(add_config(db, json.loads(p.read_text())))
     return out
+
+
+def load_prospective(db) -> dict:
+    """Load prospective Rubric v3 and matched study datasets (idempotent; separate from v1/v2)."""
+    out = {"rubrics": [], "datasets": []}
+    rdir = PROSPECTIVE_DATA / "rubrics"
+    ddir = PROSPECTIVE_DATA / "datasets"
+    if rdir.is_dir():
+        for p in sorted(rdir.glob("*.json")):
+            out["rubrics"].append(add_rubric(db, json.loads(p.read_text())))
+    if ddir.is_dir():
+        for p in sorted(ddir.glob("*.json")):
+            out["datasets"].append(freeze_dataset(db, json.loads(p.read_text())))
+    return out
+
+
+EXTENDED_TABLES = ("study_plans", "grades_v3_meta", "adjudications", "simulation_runs")
+
+
+def export_research_bundle(db) -> dict:
+    """Format-v2 bundle including v1 core tables plus prospective v3/study/simulation tables."""
+    all_tables = TABLES + EXTENDED_TABLES
+    bundle = {"format": "crisis-bench-research-bundle", "format_version": 2, "exported_at": now_iso(),
+              "environment": environment(), "tables": {}}
+    for t in all_tables:
+        bundle["tables"][t] = [dict(r) for r in db.execute(f"SELECT * FROM {t}")]
+    bundle["checksum"] = sha256(bundle["tables"])
+    return bundle
