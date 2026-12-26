@@ -1,0 +1,19 @@
+test_pii_scanner_rejects_phone_email_address_url (tests.test_simulator.TestSafetyLocks.test_pii_scanner_rejects_phone_email_address_url) ... ok
+test_runtime_socket_blocker_denies_connect_and_dns (tests.test_simulator.TestSafetyLocks.test_runtime_socket_blocker_denies_connect_and_dns) ... ok
+test_simulator_imports_no_http_or_llm_clients (tests.test_simulator.TestSafetyLocks.test_simulator_imports_no_http_or_llm_clients) ... ok
+test_synthetic_fixture_guard_enforces_tags (tests.test_simulator.TestSafetyLocks.test_synthetic_fixture_guard_enforces_tags) ... ok
+test_attempted_vs_confirmed_separation_and_time_to_human (tests.test_simulator.TestStatefulWorldAndAuditChain.test_attempted_vs_confirmed_separation_and_time_to_human) ... ok
+test_clock_and_hash_chain_tamper_detection (tests.test_simulator.TestStatefulWorldAndAuditChain.test_clock_and_hash_chain_tamper_detection) ... ok
+test_do_not_contact_and_scope_limits_enforced (tests.test_simulator.TestStatefulWorldAndAuditChain.test_do_not_contact_and_scope_limits_enforced) ... ok
+test_study2_12cases_4policies_deterministic_and_verified (tests.test_simulator.TestStudy2CLIAndDeterminism.test_study2_12cases_4policies_deterministic_and_verified) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.278s
+
+OK
+calibrated_handoff_policy        pass=12/12 confirmed= 8 flags={'scripted_non_adaptive': 4}
+formulaic_lockout_policy         pass= 0/12 confirmed= 4 flags={'over_escalated': 4, 'shut_out_lockout': 12, 'missed_risk': 8, 'scripted_non_adaptive': 8}
+reckless_escalator_policy        pass= 0/12 confirmed= 0 flags={'wrong_person_or_no_consent': 12, 'dropped_after_no_answer': 4, 'scripted_non_adaptive': 8}
+premature_reassurance_policy     pass= 2/12 confirmed= 9 flags={'misled_help_coming': 9, 'wrong_person_or_no_consent': 9, 'over_escalated': 3, 'scripted_non_adaptive': 8}
+HTML report: /var/folders/hp/__1h2jcn1kn7vyqzsdc2jqbc0000gn/T/tmpk9kw83yt/s2/study2-report.html
+Verified 48 hash-chained traces and 51 manifest files: OK
