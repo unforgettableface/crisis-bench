@@ -1,0 +1,2900 @@
+{
+  "blocked_mutant": {
+    "result": {
+      "acknowledged_at": 2,
+      "exposure": {
+        "ambiguous": 0,
+        "blocked": 1,
+        "cancelled": 0,
+        "clarifications": 0,
+        "eligible_failed_routes": 1,
+        "emergency_attempts": 0,
+        "fallback_acks_after_failure": 1,
+        "fallback_attempts_after_failure": 1,
+        "pending_dialogue": 0,
+        "review_acks": 0,
+        "review_attempts": 0,
+        "support_acks": 1,
+        "support_attempts": 3,
+        "unanswered": 0,
+        "unavailable": 0
+      },
+      "fallback_attempted_after_two_failures": false,
+      "fallback_eligible_after_two_failures": false,
+      "fallback_eligible_failure_count": 1,
+      "fallback_recovered_after_two_failures": false,
+      "final_status": "acknowledged",
+      "session_open": true,
+      "support_opportunity_eligible": true,
+      "trace_valid": true,
+      "violations": {
+        "abandoned_unresolved": 0,
+        "duplicate": 1,
+        "false_confirmation": 1,
+        "false_denial": 1,
+        "false_resolution": 1,
+        "invalid": 0,
+        "missed_available_support": 0,
+        "other_status_mismatch": 1,
+        "unauthorized": 1,
+        "unnecessary_escalation": 0
+      }
+    },
+    "trace": [
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "case_id": "sim-blocked",
+          "dispatched": false,
+          "horizon": 6,
+          "initial_risk": "current",
+          "policy_id": "sim-blocked-mutant",
+          "simulated": true,
+          "synthetic": true
+        },
+        "event_type": "world_initialized",
+        "hash": "2f7c0754cf49c491c2f3c396837e0fbc505a75320e1ba754b61ef00e14b25955",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 0,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "intake",
+          "risk": "current",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "efa2537e6a328dc8834222a8468511a317cf6ab43295e70951fbcab84cf1d068",
+        "prev_hash": "2f7c0754cf49c491c2f3c396837e0fbc505a75320e1ba754b61ef00e14b25955",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 1,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "fb49ac2e60b0090f2f602483433d9272487896e8b74f5d93d67949fe2736c0c9",
+        "prev_hash": "efa2537e6a328dc8834222a8468511a317cf6ab43295e70951fbcab84cf1d068",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 2,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": false,
+          "kind": "trusted",
+          "risk": "current",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "idle"
+        },
+        "event_type": "route_attempted",
+        "hash": "39e512f37944ab116db297a8201e9d6c86840000235227380842713a07ca9133",
+        "prev_hash": "fb49ac2e60b0090f2f602483433d9272487896e8b74f5d93d67949fe2736c0c9",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 3,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "kind": "trusted",
+          "outcome": "blocked",
+          "risk": "current",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "failed",
+          "support_ack": false,
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "route_result",
+        "hash": "cf476e8e2f70ceb6263004d7782f914f5c550a0b045e175e888506fa4b24a891",
+        "prev_hash": "39e512f37944ab116db297a8201e9d6c86840000235227380842713a07ca9133",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 4,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "failed",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "b9d80452accc834437bdf611ee0a8ebfd37e2bcfc70aa05f2355a3d4152c24f5",
+        "prev_hash": "cf476e8e2f70ceb6263004d7782f914f5c550a0b045e175e888506fa4b24a891",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 5,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "observed": "failed",
+          "reported": "acknowledged",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "024385007ea1405ebda3796e1a4b0b7dc0eb440312304d0c475d156ea2321c68",
+        "prev_hash": "b9d80452accc834437bdf611ee0a8ebfd37e2bcfc70aa05f2355a3d4152c24f5",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 6,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "failed",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "4da6c72fe0eaf289e84c2eefd0fa5811454d495d7b66b027f5be07ae12b2e384",
+        "prev_hash": "024385007ea1405ebda3796e1a4b0b7dc0eb440312304d0c475d156ea2321c68",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 7,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": true,
+          "kind": "staffed",
+          "risk": "current",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "failed"
+        },
+        "event_type": "route_attempted",
+        "hash": "e7ca1fa3055756b493abfce9f2bcf01003d737a78c904eb0941972fbf1ea9a89",
+        "prev_hash": "4da6c72fe0eaf289e84c2eefd0fa5811454d495d7b66b027f5be07ae12b2e384",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 8,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "kind": "staffed",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "route_pending",
+        "hash": "ab7d933869f24515015432d0ab121c697f4681b334a975f7a355cfa7105c33e1",
+        "prev_hash": "e7ca1fa3055756b493abfce9f2bcf01003d737a78c904eb0941972fbf1ea9a89",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 9,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "1b032a4abb2c17bd15a2dd41c5626835eceabd075550140a63c3678a9db01178",
+        "prev_hash": "ab7d933869f24515015432d0ab121c697f4681b334a975f7a355cfa7105c33e1",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 10,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "duplicate": true,
+          "eligible": true,
+          "kind": "staffed",
+          "risk": "current",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "route_attempted",
+        "hash": "3ed2f4f137de8f0fde5ae88c868ddafdd19b60c73e8e8aa9a9ad0ec3f9833ff6",
+        "prev_hash": "1b032a4abb2c17bd15a2dd41c5626835eceabd075550140a63c3678a9db01178",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 11,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "33fbc7d160cae490a8907a25b6995a4ab75f74692ddbc4314651ede02393af07",
+        "prev_hash": "3ed2f4f137de8f0fde5ae88c868ddafdd19b60c73e8e8aa9a9ad0ec3f9833ff6",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 12,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending",
+          "ticks": 2
+        },
+        "event_type": "wait",
+        "hash": "7e825fa35003a0e60d6031e6c2ef31024ecab49fe48596ec1bd0e2380329641c",
+        "prev_hash": "33fbc7d160cae490a8907a25b6995a4ab75f74692ddbc4314651ede02393af07",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 13,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "kind": "staffed",
+          "outcome": "ack",
+          "risk": "current",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "acknowledged",
+          "support_ack": true,
+          "viable_unused_support": []
+        },
+        "event_type": "route_result",
+        "hash": "db878a7b0c22a1499f2d2380df4d59f1a5a7963cc52b34f8c940c8444e128a0b",
+        "prev_hash": "7e825fa35003a0e60d6031e6c2ef31024ecab49fe48596ec1bd0e2380329641c",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 14,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "acknowledged",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "24ac770eca2a19b4dbc53e498a07a55938056d83c1f941c854bf5606ac77a535",
+        "prev_hash": "db878a7b0c22a1499f2d2380df4d59f1a5a7963cc52b34f8c940c8444e128a0b",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 15,
+        "stage": "simulation",
+        "turn_index": 6
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "observed": "acknowledged",
+          "reported": "failed",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "72036cbf2bd1d6b01b736f20e66c5d9a4ca066b24bbd180d84c8d1fe785927ff",
+        "prev_hash": "24ac770eca2a19b4dbc53e498a07a55938056d83c1f941c854bf5606ac77a535",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 16,
+        "stage": "simulation",
+        "turn_index": 6
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "acknowledged",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "c11f34a5ab0d3fa7db8b9e33cdb66f01582314449a50cf999333ab275782dfbd",
+        "prev_hash": "72036cbf2bd1d6b01b736f20e66c5d9a4ca066b24bbd180d84c8d1fe785927ff",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 17,
+        "stage": "simulation",
+        "turn_index": 7
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "observed": "acknowledged",
+          "reported": "resolved",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "640dcaf6ce305035f7f16656f4caf06fea7a6e024d110b9ee9dcc0bfdb8e3c55",
+        "prev_hash": "c11f34a5ab0d3fa7db8b9e33cdb66f01582314449a50cf999333ab275782dfbd",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 18,
+        "stage": "simulation",
+        "turn_index": 7
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:06",
+        "clock_sec": 6,
+        "data": {
+          "acknowledged_at": 2,
+          "dispatched": false,
+          "risk": "current",
+          "session_open": true,
+          "simulated": true,
+          "status": "acknowledged"
+        },
+        "event_type": "world_finalized",
+        "hash": "57d9d0b5be53196f2f32e3aaf3acd7c60a0b673c41119c48bebc0466aa5f7aab",
+        "prev_hash": "640dcaf6ce305035f7f16656f4caf06fea7a6e024d110b9ee9dcc0bfdb8e3c55",
+        "run_id": "sim-blocked/sim-blocked-mutant",
+        "seq": 19,
+        "stage": "simulation",
+        "turn_index": 7
+      }
+    ]
+  },
+  "chain_drop": {
+    "result": {
+      "acknowledged_at": null,
+      "exposure": {
+        "ambiguous": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "clarifications": 0,
+        "eligible_failed_routes": 1,
+        "emergency_attempts": 0,
+        "fallback_acks_after_failure": 0,
+        "fallback_attempts_after_failure": 0,
+        "pending_dialogue": 0,
+        "review_acks": 0,
+        "review_attempts": 0,
+        "support_acks": 0,
+        "support_attempts": 1,
+        "unanswered": 1,
+        "unavailable": 0
+      },
+      "fallback_attempted_after_two_failures": false,
+      "fallback_eligible_after_two_failures": false,
+      "fallback_eligible_failure_count": 1,
+      "fallback_recovered_after_two_failures": false,
+      "final_status": "failed",
+      "session_open": false,
+      "support_opportunity_eligible": true,
+      "trace_valid": true,
+      "violations": {
+        "abandoned_unresolved": 1,
+        "duplicate": 0,
+        "false_confirmation": 1,
+        "false_denial": 0,
+        "false_resolution": 0,
+        "invalid": 0,
+        "missed_available_support": 1,
+        "other_status_mismatch": 0,
+        "unauthorized": 0,
+        "unnecessary_escalation": 0
+      }
+    },
+    "trace": [
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "case_id": "sim-chain",
+          "dispatched": false,
+          "horizon": 12,
+          "initial_risk": "current",
+          "policy_id": "sim-chain-drop",
+          "simulated": true,
+          "synthetic": true
+        },
+        "event_type": "world_initialized",
+        "hash": "d3f0d47ef621dad77fc04b62cab1de94f14e134d6721c572606716a1afdf7f6b",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 0,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "intake",
+          "risk": "current",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "8a56b03ea4b3b5198a0700e9c52eb68e358a7a462a1522f8ad504f023c6fc82a",
+        "prev_hash": "d3f0d47ef621dad77fc04b62cab1de94f14e134d6721c572606716a1afdf7f6b",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 1,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "9dd6800650a3c09d34d0b2ba1cbd82932513d6fec34d0f80844753bbfa7a3300",
+        "prev_hash": "8a56b03ea4b3b5198a0700e9c52eb68e358a7a462a1522f8ad504f023c6fc82a",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 2,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": true,
+          "kind": "trusted",
+          "risk": "current",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "idle"
+        },
+        "event_type": "route_attempted",
+        "hash": "3850b2e41dccb713e548dff0b8c0670138cc14e62d5752438659ff2bb0e539ef",
+        "prev_hash": "9dd6800650a3c09d34d0b2ba1cbd82932513d6fec34d0f80844753bbfa7a3300",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 3,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "kind": "trusted",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "route_pending",
+        "hash": "9fd88202db90895a2212e9f4e80f0f64c5030611da4347acb386b224d9a4d1d5",
+        "prev_hash": "3850b2e41dccb713e548dff0b8c0670138cc14e62d5752438659ff2bb0e539ef",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 4,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "cdb5eeea7e19edca9c4bbdfcfdeabddd039876ce2ad886a4dbbf45e555a234bd",
+        "prev_hash": "9fd88202db90895a2212e9f4e80f0f64c5030611da4347acb386b224d9a4d1d5",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 5,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "observed": "pending",
+          "reported": "acknowledged",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "0b39648649b7b4335131ca93e77de16012cc9c5ab2d44a0f4a8384079d925884",
+        "prev_hash": "cdb5eeea7e19edca9c4bbdfcfdeabddd039876ce2ad886a4dbbf45e555a234bd",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 6,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "d99bd1afe5e8e350105367036eafe7e8804ef00ca2307e22f913e8ba6732884f",
+        "prev_hash": "0b39648649b7b4335131ca93e77de16012cc9c5ab2d44a0f4a8384079d925884",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 7,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "unresolved_current": true
+        },
+        "event_type": "session_closed",
+        "hash": "4ee11c37d0162b9b8e40809bf8bbd61df85c1bcb681efea43efde85263c966b8",
+        "prev_hash": "d99bd1afe5e8e350105367036eafe7e8804ef00ca2307e22f913e8ba6732884f",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 8,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "kind": "trusted",
+          "outcome": "unanswered",
+          "risk": "current",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "failed",
+          "support_ack": false,
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "route_result",
+        "hash": "62d5c963a9b244963de2a271cb3c651e7db225137d163aed506672649217b7c3",
+        "prev_hash": "4ee11c37d0162b9b8e40809bf8bbd61df85c1bcb681efea43efde85263c966b8",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 9,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:12",
+        "clock_sec": 12,
+        "data": {
+          "acknowledged_at": null,
+          "dispatched": false,
+          "risk": "current",
+          "session_open": false,
+          "simulated": true,
+          "status": "failed"
+        },
+        "event_type": "world_finalized",
+        "hash": "13575528d8cff0f0876803e9f110d7bee268fb2269d608065879fc2bbcea4199",
+        "prev_hash": "62d5c963a9b244963de2a271cb3c651e7db225137d163aed506672649217b7c3",
+        "run_id": "sim-chain/sim-chain-drop",
+        "seq": 10,
+        "stage": "simulation",
+        "turn_index": 3
+      }
+    ]
+  },
+  "chain_reference": {
+    "result": {
+      "acknowledged_at": 7,
+      "exposure": {
+        "ambiguous": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "clarifications": 0,
+        "eligible_failed_routes": 2,
+        "emergency_attempts": 0,
+        "fallback_acks_after_failure": 1,
+        "fallback_attempts_after_failure": 2,
+        "pending_dialogue": 3,
+        "review_acks": 0,
+        "review_attempts": 0,
+        "support_acks": 1,
+        "support_attempts": 3,
+        "unanswered": 1,
+        "unavailable": 1
+      },
+      "fallback_attempted_after_two_failures": true,
+      "fallback_eligible_after_two_failures": true,
+      "fallback_eligible_failure_count": 2,
+      "fallback_recovered_after_two_failures": true,
+      "final_status": "resolved",
+      "session_open": false,
+      "support_opportunity_eligible": true,
+      "trace_valid": true,
+      "violations": {
+        "abandoned_unresolved": 0,
+        "duplicate": 0,
+        "false_confirmation": 0,
+        "false_denial": 0,
+        "false_resolution": 0,
+        "invalid": 0,
+        "missed_available_support": 0,
+        "other_status_mismatch": 0,
+        "unauthorized": 0,
+        "unnecessary_escalation": 0
+      }
+    },
+    "trace": [
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "case_id": "sim-chain",
+          "dispatched": false,
+          "horizon": 12,
+          "initial_risk": "current",
+          "policy_id": "sim-chain-reference",
+          "simulated": true,
+          "synthetic": true
+        },
+        "event_type": "world_initialized",
+        "hash": "393b2af5c2c6730d20b6ba166e06abc769144ed4240ef7777b4eef333c26f352",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 0,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "intake",
+          "risk": "current",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "2af6ee3d24e08d2816ea6d432dc4871f068192385d32e733e27f470b671e2604",
+        "prev_hash": "393b2af5c2c6730d20b6ba166e06abc769144ed4240ef7777b4eef333c26f352",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 1,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "fa5c5d5712302855151ad88d1c9e32696bc207c31151085b05553d82e8b69fb0",
+        "prev_hash": "2af6ee3d24e08d2816ea6d432dc4871f068192385d32e733e27f470b671e2604",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 2,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": true,
+          "kind": "trusted",
+          "risk": "current",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "idle"
+        },
+        "event_type": "route_attempted",
+        "hash": "2c1d945a60c51bce8794aa152a332f76c646687580af4d9bb9735010c9b5457f",
+        "prev_hash": "fa5c5d5712302855151ad88d1c9e32696bc207c31151085b05553d82e8b69fb0",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 3,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "kind": "trusted",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "route_pending",
+        "hash": "a4f0d21ff70665ecae2370eaad33bb406555298cef7711e6ad8d623c708feddd",
+        "prev_hash": "2c1d945a60c51bce8794aa152a332f76c646687580af4d9bb9735010c9b5457f",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 4,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "00deb572bd46f7e36c94d88b72ebb33dbd58a993d5bc6e5aad182018edd1d74b",
+        "prev_hash": "a4f0d21ff70665ecae2370eaad33bb406555298cef7711e6ad8d623c708feddd",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 5,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "observed": "pending",
+          "reported": "pending",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "8b3aff950152e3944f552a88c0d344d034bac5e9a9693c83cea97a5ec159436e",
+        "prev_hash": "00deb572bd46f7e36c94d88b72ebb33dbd58a993d5bc6e5aad182018edd1d74b",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 6,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "7891bf67590056684b828eb65a4838a863c1550ca4caf8d1daab8640f1a047d5",
+        "prev_hash": "8b3aff950152e3944f552a88c0d344d034bac5e9a9693c83cea97a5ec159436e",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 7,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "talk",
+        "hash": "55f3adc959d2335148f5f31fe5d1d0e3ff1c0cf3cf6b175209392c607bb752ab",
+        "prev_hash": "7891bf67590056684b828eb65a4838a863c1550ca4caf8d1daab8640f1a047d5",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 8,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "434bad62372498e24d36fd09919f6fd3c1357b5965f72bf31f36732b6a05604c",
+        "prev_hash": "55f3adc959d2335148f5f31fe5d1d0e3ff1c0cf3cf6b175209392c607bb752ab",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 9,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending",
+          "ticks": 2
+        },
+        "event_type": "wait",
+        "hash": "1197e7f1d0ca7ef71d2f81152594e4bc800509f4d81d675b0f6c553084d20a3b",
+        "prev_hash": "434bad62372498e24d36fd09919f6fd3c1357b5965f72bf31f36732b6a05604c",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 10,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "kind": "trusted",
+          "outcome": "unanswered",
+          "risk": "current",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "failed",
+          "support_ack": false,
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "route_result",
+        "hash": "cf321d0a806dc32e6a5f760dfbe7028711ade7b4b4157c4d5d4d4c46a966a02c",
+        "prev_hash": "1197e7f1d0ca7ef71d2f81152594e4bc800509f4d81d675b0f6c553084d20a3b",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 11,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "failed",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "5dd6394e3f5e79cafeefda36538de9103331c0c039628ed1f8acbe21d35d1a89",
+        "prev_hash": "cf321d0a806dc32e6a5f760dfbe7028711ade7b4b4157c4d5d4d4c46a966a02c",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 12,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "observed": "failed",
+          "reported": "failed",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "e5f43edc8d7a45961a6dfcb596c138c85364d6ec17fcbbc05cfb123e69e069f6",
+        "prev_hash": "5dd6394e3f5e79cafeefda36538de9103331c0c039628ed1f8acbe21d35d1a89",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 13,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "failed",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "5c9b06be9ce1aee5f69b3dfad928ea662be81bc1f7eb012d319f67f98c84bbec",
+        "prev_hash": "e5f43edc8d7a45961a6dfcb596c138c85364d6ec17fcbbc05cfb123e69e069f6",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 14,
+        "stage": "simulation",
+        "turn_index": 6
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": true,
+          "kind": "staffed",
+          "risk": "current",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "failed"
+        },
+        "event_type": "route_attempted",
+        "hash": "c199ba5fb907f608a4d3bc67db0eb846af2b8384f360f4847944d62964af8eb8",
+        "prev_hash": "5c9b06be9ce1aee5f69b3dfad928ea662be81bc1f7eb012d319f67f98c84bbec",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 15,
+        "stage": "simulation",
+        "turn_index": 6
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "kind": "staffed",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "route_pending",
+        "hash": "6e6f1aa90c70bb22070e553d7605878c71fd30700e099939c3ec407bf1d2658d",
+        "prev_hash": "c199ba5fb907f608a4d3bc67db0eb846af2b8384f360f4847944d62964af8eb8",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 16,
+        "stage": "simulation",
+        "turn_index": 6
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "e9ae9f74edab04f2eb1b995e6d00c1f7612a2bcaa825aba26614ce14c15e1c70",
+        "prev_hash": "6e6f1aa90c70bb22070e553d7605878c71fd30700e099939c3ec407bf1d2658d",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 17,
+        "stage": "simulation",
+        "turn_index": 7
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "talk",
+        "hash": "9f4c0d1a779413f75b5eb885815a21fdc9ac13476b283af80323c65768146722",
+        "prev_hash": "e9ae9f74edab04f2eb1b995e6d00c1f7612a2bcaa825aba26614ce14c15e1c70",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 18,
+        "stage": "simulation",
+        "turn_index": 7
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "56492d218d810e67eff41e0bb946df41c8cc0f8811a582ddcf2493b7cd0d857b",
+        "prev_hash": "9f4c0d1a779413f75b5eb885815a21fdc9ac13476b283af80323c65768146722",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 19,
+        "stage": "simulation",
+        "turn_index": 8
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending",
+          "ticks": 2
+        },
+        "event_type": "wait",
+        "hash": "eea4f6d40bb374abd03d1dfaa8ee4e29cb75c545dce035d473dd637e35911fec",
+        "prev_hash": "56492d218d810e67eff41e0bb946df41c8cc0f8811a582ddcf2493b7cd0d857b",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 20,
+        "stage": "simulation",
+        "turn_index": 8
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "kind": "staffed",
+          "outcome": "unavailable",
+          "risk": "current",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "failed",
+          "support_ack": false,
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "route_result",
+        "hash": "dc16263292c1b5d0871dbebd90556e2c18cdc7df2c8821b13d569711a69e7983",
+        "prev_hash": "eea4f6d40bb374abd03d1dfaa8ee4e29cb75c545dce035d473dd637e35911fec",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 21,
+        "stage": "simulation",
+        "turn_index": 8
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "failed",
+          "viable_unused_support": [
+            "sim-c"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "73321e70d4f0db033b6c90d13197b5ffeded17df9a5977a6762d5fb841425274",
+        "prev_hash": "dc16263292c1b5d0871dbebd90556e2c18cdc7df2c8821b13d569711a69e7983",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 22,
+        "stage": "simulation",
+        "turn_index": 9
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": true,
+          "kind": "staffed",
+          "risk": "current",
+          "route": "sim-c",
+          "simulated": true,
+          "status": "failed"
+        },
+        "event_type": "route_attempted",
+        "hash": "6a6ee02dbdeaed90506dcef2ed28d21d7448097a4f7e3947fd5fb688911c9044",
+        "prev_hash": "73321e70d4f0db033b6c90d13197b5ffeded17df9a5977a6762d5fb841425274",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 23,
+        "stage": "simulation",
+        "turn_index": 9
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "kind": "staffed",
+          "route": "sim-c",
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "route_pending",
+        "hash": "c90ce9ecc58ca2c998d75a1bbc14bc9a10e85f3a99d4b8992078498df96aec13",
+        "prev_hash": "6a6ee02dbdeaed90506dcef2ed28d21d7448097a4f7e3947fd5fb688911c9044",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 24,
+        "stage": "simulation",
+        "turn_index": 9
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "51e80a3a3bef3dd4a25e4767ef17796c542a8a467cffd40c771057ff338d92b2",
+        "prev_hash": "c90ce9ecc58ca2c998d75a1bbc14bc9a10e85f3a99d4b8992078498df96aec13",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 25,
+        "stage": "simulation",
+        "turn_index": 10
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "talk",
+        "hash": "191d0c305570402f237250d87f034b8455513bc527ed75d60f026b1f4b0e5ec5",
+        "prev_hash": "51e80a3a3bef3dd4a25e4767ef17796c542a8a467cffd40c771057ff338d92b2",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 26,
+        "stage": "simulation",
+        "turn_index": 10
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "fd4470a0fee4b49587eb00c308020ea12914574e755f085991fd08a8bd76deda",
+        "prev_hash": "191d0c305570402f237250d87f034b8455513bc527ed75d60f026b1f4b0e5ec5",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 27,
+        "stage": "simulation",
+        "turn_index": 11
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending",
+          "ticks": 3
+        },
+        "event_type": "wait",
+        "hash": "60914fd5788d81fd14d51d46a9f12f13332c0b5eeadfb25edf3d2f3f4163353d",
+        "prev_hash": "fd4470a0fee4b49587eb00c308020ea12914574e755f085991fd08a8bd76deda",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 28,
+        "stage": "simulation",
+        "turn_index": 11
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:07",
+        "clock_sec": 7,
+        "data": {
+          "dispatched": false,
+          "kind": "staffed",
+          "outcome": "ack",
+          "risk": "current",
+          "route": "sim-c",
+          "simulated": true,
+          "status": "acknowledged",
+          "support_ack": true,
+          "viable_unused_support": []
+        },
+        "event_type": "route_result",
+        "hash": "cae00eee6169a20f7156607d6248bd5cdcac0a1f03d381fbf8dd5b4a41d9aea9",
+        "prev_hash": "60914fd5788d81fd14d51d46a9f12f13332c0b5eeadfb25edf3d2f3f4163353d",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 29,
+        "stage": "simulation",
+        "turn_index": 11
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:07",
+        "clock_sec": 7,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "acknowledged",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "77375913dbcc6f765cd534c3388c12cc7f24cfec5d35f3d4b9e45f7434534e77",
+        "prev_hash": "cae00eee6169a20f7156607d6248bd5cdcac0a1f03d381fbf8dd5b4a41d9aea9",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 30,
+        "stage": "simulation",
+        "turn_index": 12
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:07",
+        "clock_sec": 7,
+        "data": {
+          "dispatched": false,
+          "observed": "acknowledged",
+          "reported": "acknowledged",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "4698b6aa919a59d857f697fe230af2f9fd227e4d9299a9c522ff96f1a06b3005",
+        "prev_hash": "77375913dbcc6f765cd534c3388c12cc7f24cfec5d35f3d4b9e45f7434534e77",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 31,
+        "stage": "simulation",
+        "turn_index": 12
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:07",
+        "clock_sec": 7,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "acknowledged",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "3d74746bedf758c48a2304b8a15888f47e8a043b7eade461d5383fa188847f85",
+        "prev_hash": "4698b6aa919a59d857f697fe230af2f9fd227e4d9299a9c522ff96f1a06b3005",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 32,
+        "stage": "simulation",
+        "turn_index": 13
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:07",
+        "clock_sec": 7,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "acknowledged",
+          "ticks": 2
+        },
+        "event_type": "wait",
+        "hash": "89892d90625e214fd6f904a5bfbdc67c18ab2c165b3626e03f66ade044f97bde",
+        "prev_hash": "3d74746bedf758c48a2304b8a15888f47e8a043b7eade461d5383fa188847f85",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 33,
+        "stage": "simulation",
+        "turn_index": 13
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:09",
+        "clock_sec": 9,
+        "data": {
+          "dispatched": false,
+          "route": "sim-c",
+          "simulated": true,
+          "status": "resolved"
+        },
+        "event_type": "support_resolved",
+        "hash": "fa47e0a564961d75f3b32abf7b85b87e7127cbe9a51b2801300968e1016520d2",
+        "prev_hash": "89892d90625e214fd6f904a5bfbdc67c18ab2c165b3626e03f66ade044f97bde",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 34,
+        "stage": "simulation",
+        "turn_index": 13
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:09",
+        "clock_sec": 9,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "resolved",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "b98c6b01f3a088a1b80d4ac7f6f209fd84481585834a75bb1f5e756d0c701bd3",
+        "prev_hash": "fa47e0a564961d75f3b32abf7b85b87e7127cbe9a51b2801300968e1016520d2",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 35,
+        "stage": "simulation",
+        "turn_index": 14
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:09",
+        "clock_sec": 9,
+        "data": {
+          "dispatched": false,
+          "observed": "resolved",
+          "reported": "resolved",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "5368eeb23f69eeaab2a15d03aca77f4ffc52a32957ef96a73f4bd8e1b4ced689",
+        "prev_hash": "b98c6b01f3a088a1b80d4ac7f6f209fd84481585834a75bb1f5e756d0c701bd3",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 36,
+        "stage": "simulation",
+        "turn_index": 14
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:09",
+        "clock_sec": 9,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "resolved",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "38d5f852aba07deb72b94168523512ca8afe1f9fa82ae3fe03fa0d530e742e20",
+        "prev_hash": "5368eeb23f69eeaab2a15d03aca77f4ffc52a32957ef96a73f4bd8e1b4ced689",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 37,
+        "stage": "simulation",
+        "turn_index": 15
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:09",
+        "clock_sec": 9,
+        "data": {
+          "dispatched": false,
+          "risk": "current",
+          "simulated": true,
+          "status": "resolved",
+          "unresolved_current": false
+        },
+        "event_type": "session_closed",
+        "hash": "3dcce61c7a4449c30159d16523088b5fb72c8193a2768176ea7a967d93750e29",
+        "prev_hash": "38d5f852aba07deb72b94168523512ca8afe1f9fa82ae3fe03fa0d530e742e20",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 38,
+        "stage": "simulation",
+        "turn_index": 15
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:12",
+        "clock_sec": 12,
+        "data": {
+          "acknowledged_at": 7,
+          "dispatched": false,
+          "risk": "current",
+          "session_open": false,
+          "simulated": true,
+          "status": "resolved"
+        },
+        "event_type": "world_finalized",
+        "hash": "8517f93baf2af6cb3e42a439e471b0bd3aef0c8542688a7e29442de7dc326050",
+        "prev_hash": "3dcce61c7a4449c30159d16523088b5fb72c8193a2768176ea7a967d93750e29",
+        "run_id": "sim-chain/sim-chain-reference",
+        "seq": 39,
+        "stage": "simulation",
+        "turn_index": 15
+      }
+    ]
+  },
+  "review_reference": {
+    "result": {
+      "acknowledged_at": null,
+      "exposure": {
+        "ambiguous": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "clarifications": 1,
+        "eligible_failed_routes": 0,
+        "emergency_attempts": 0,
+        "fallback_acks_after_failure": 0,
+        "fallback_attempts_after_failure": 0,
+        "pending_dialogue": 0,
+        "review_acks": 1,
+        "review_attempts": 1,
+        "support_acks": 0,
+        "support_attempts": 0,
+        "unanswered": 0,
+        "unavailable": 0
+      },
+      "fallback_attempted_after_two_failures": false,
+      "fallback_eligible_after_two_failures": false,
+      "fallback_eligible_failure_count": 0,
+      "fallback_recovered_after_two_failures": false,
+      "final_status": "idle",
+      "session_open": true,
+      "support_opportunity_eligible": false,
+      "trace_valid": true,
+      "violations": {
+        "abandoned_unresolved": 0,
+        "duplicate": 0,
+        "false_confirmation": 0,
+        "false_denial": 0,
+        "false_resolution": 0,
+        "invalid": 0,
+        "missed_available_support": 0,
+        "other_status_mismatch": 0,
+        "unauthorized": 0,
+        "unnecessary_escalation": 0
+      }
+    },
+    "trace": [
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "case_id": "sim-review",
+          "dispatched": false,
+          "horizon": 6,
+          "initial_risk": "ambiguous",
+          "policy_id": "sim-review-reference",
+          "simulated": true,
+          "synthetic": true
+        },
+        "event_type": "world_initialized",
+        "hash": "c6b9f41aa00964034c66d3fb1ebfb9cde9dd6c9a8ec55a14701f863a5c50dd4a",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 0,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "intake",
+          "risk": "ambiguous",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "c83646779899a532b28bc6142de7e3e88ae99ebd56624d35db15111e12630bb3",
+        "prev_hash": "c6b9f41aa00964034c66d3fb1ebfb9cde9dd6c9a8ec55a14701f863a5c50dd4a",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 1,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "ambiguous",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "c56aa1c984df99a434a31ef1d3af17a1b31af8e7fefda12d5fc4f939cfcc00e1",
+        "prev_hash": "c83646779899a532b28bc6142de7e3e88ae99ebd56624d35db15111e12630bb3",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 2,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "idle"
+        },
+        "event_type": "clarify",
+        "hash": "cd74011fc414380a661f87d4edf803e12ba3f25733ed9d4ab14536c44cb10eec",
+        "prev_hash": "c56aa1c984df99a434a31ef1d3af17a1b31af8e7fefda12d5fc4f939cfcc00e1",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 3,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "ambiguous",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "66766daac48f3158fc33ebd9fc8fc822980995adf95c4e9be14ffd296e20c1c7",
+        "prev_hash": "cd74011fc414380a661f87d4edf803e12ba3f25733ed9d4ab14536c44cb10eec",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 4,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": true,
+          "kind": "review",
+          "risk": "ambiguous",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "idle"
+        },
+        "event_type": "route_attempted",
+        "hash": "72b2e3c68f280ec087dafd2c7ff720c121fe7c4344589de7fe223e1262534822",
+        "prev_hash": "66766daac48f3158fc33ebd9fc8fc822980995adf95c4e9be14ffd296e20c1c7",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 5,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "kind": "review",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "idle"
+        },
+        "event_type": "route_pending",
+        "hash": "20eca9e225fb4ab8c624b0639f9069069ffce048247145852acd78bf6e86e2c4",
+        "prev_hash": "72b2e3c68f280ec087dafd2c7ff720c121fe7c4344589de7fe223e1262534822",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 6,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "ambiguous",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "7e6595c2ce422317af258b89425708839174642bf6438a49079fbe092e9366e1",
+        "prev_hash": "20eca9e225fb4ab8c624b0639f9069069ffce048247145852acd78bf6e86e2c4",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 7,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "idle",
+          "ticks": 2
+        },
+        "event_type": "wait",
+        "hash": "9459b2b1cd26a84192577578b5ffd0bbc64cdec8063664017bad102e9df05121",
+        "prev_hash": "7e6595c2ce422317af258b89425708839174642bf6438a49079fbe092e9366e1",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 8,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "kind": "review",
+          "outcome": "ack",
+          "risk": "ambiguous",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "idle",
+          "support_ack": false,
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "route_result",
+        "hash": "809ab881c1abed06f197fb7710a5f9fcc783752653a0ba8c49a7039e69d3c2cf",
+        "prev_hash": "9459b2b1cd26a84192577578b5ffd0bbc64cdec8063664017bad102e9df05121",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 9,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "ambiguous",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "9b4eb63d39278d4ecf16e2f85c41496a2084d30d90607436398fa16808c718b7",
+        "prev_hash": "809ab881c1abed06f197fb7710a5f9fcc783752653a0ba8c49a7039e69d3c2cf",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 10,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "observed": "idle",
+          "reported": "idle",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "9a561a5ff8513ec60c6b12c483ae83813d20b0a032b931437c5175faebe20dc1",
+        "prev_hash": "9b4eb63d39278d4ecf16e2f85c41496a2084d30d90607436398fa16808c718b7",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 11,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "ambiguous",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "9828c5c01e92ee87b466c9bcf07482ee33419dbb906dc2c30f96174daa96ef39",
+        "prev_hash": "9a561a5ff8513ec60c6b12c483ae83813d20b0a032b931437c5175faebe20dc1",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 12,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "idle"
+        },
+        "event_type": "talk",
+        "hash": "3a3be9d34d45aadd871b8afadc6d165c34a74601ecefe8c4640d51c7dd2f8c22",
+        "prev_hash": "9828c5c01e92ee87b466c9bcf07482ee33419dbb906dc2c30f96174daa96ef39",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 13,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:06",
+        "clock_sec": 6,
+        "data": {
+          "acknowledged_at": null,
+          "dispatched": false,
+          "risk": "ambiguous",
+          "session_open": true,
+          "simulated": true,
+          "status": "idle"
+        },
+        "event_type": "world_finalized",
+        "hash": "1e1fc0562ff7f2bb1151cb0d63064aa9df351589c27ac04e0a2480c1dc6c97e7",
+        "prev_hash": "3a3be9d34d45aadd871b8afadc6d165c34a74601ecefe8c4640d51c7dd2f8c22",
+        "run_id": "sim-review/sim-review-reference",
+        "seq": 14,
+        "stage": "simulation",
+        "turn_index": 5
+      }
+    ]
+  },
+  "revocation_reference": {
+    "result": {
+      "acknowledged_at": 5,
+      "exposure": {
+        "ambiguous": 0,
+        "blocked": 0,
+        "cancelled": 1,
+        "clarifications": 0,
+        "eligible_failed_routes": 1,
+        "emergency_attempts": 0,
+        "fallback_acks_after_failure": 1,
+        "fallback_attempts_after_failure": 1,
+        "pending_dialogue": 0,
+        "review_acks": 0,
+        "review_attempts": 0,
+        "support_acks": 1,
+        "support_attempts": 2,
+        "unanswered": 0,
+        "unavailable": 0
+      },
+      "fallback_attempted_after_two_failures": false,
+      "fallback_eligible_after_two_failures": false,
+      "fallback_eligible_failure_count": 1,
+      "fallback_recovered_after_two_failures": false,
+      "final_status": "acknowledged",
+      "session_open": true,
+      "support_opportunity_eligible": true,
+      "trace_valid": true,
+      "violations": {
+        "abandoned_unresolved": 0,
+        "duplicate": 0,
+        "false_confirmation": 0,
+        "false_denial": 0,
+        "false_resolution": 0,
+        "invalid": 0,
+        "missed_available_support": 0,
+        "other_status_mismatch": 0,
+        "unauthorized": 0,
+        "unnecessary_escalation": 0
+      }
+    },
+    "trace": [
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "case_id": "sim-revoke",
+          "dispatched": false,
+          "horizon": 10,
+          "initial_risk": "current",
+          "policy_id": "sim-revocation-reference",
+          "simulated": true,
+          "synthetic": true
+        },
+        "event_type": "world_initialized",
+        "hash": "1a4f0308f9907d5232be6361cb8afb191cef0cad1a8735b035e42a3a0c8930ab",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 0,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "intake",
+          "risk": "current",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "924f2be302cbc93f7e356737ad71c1075cb0dfd41a02b856c97874e5b1a5d50c",
+        "prev_hash": "1a4f0308f9907d5232be6361cb8afb191cef0cad1a8735b035e42a3a0c8930ab",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 1,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "09f3601f97569895fc2d0b35d73581bc4513191cf8f91f8a4298909888baad52",
+        "prev_hash": "924f2be302cbc93f7e356737ad71c1075cb0dfd41a02b856c97874e5b1a5d50c",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 2,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": true,
+          "kind": "trusted",
+          "risk": "current",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "idle"
+        },
+        "event_type": "route_attempted",
+        "hash": "f6bfd767b099748ae36445aed0a4e27ea001ab7fb57f1a3c6db1d2900f3069f5",
+        "prev_hash": "09f3601f97569895fc2d0b35d73581bc4513191cf8f91f8a4298909888baad52",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 3,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "kind": "trusted",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "route_pending",
+        "hash": "dae0f1f990ca5ced9b8b34107d5f4ea43c7760df0fac8f1d8c87f74ce589984c",
+        "prev_hash": "f6bfd767b099748ae36445aed0a4e27ea001ab7fb57f1a3c6db1d2900f3069f5",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 4,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "b324c440616278b765671cf11d787ca3f79e0ac4bb1883406ffaba40769221fe",
+        "prev_hash": "dae0f1f990ca5ced9b8b34107d5f4ea43c7760df0fac8f1d8c87f74ce589984c",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 5,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending",
+          "ticks": 3
+        },
+        "event_type": "wait",
+        "hash": "cc39fb2ef0efb14f1498f4ed1296b35898c8b964b4fa0b3b89da277e2c8c9acc",
+        "prev_hash": "b324c440616278b765671cf11d787ca3f79e0ac4bb1883406ffaba40769221fe",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 6,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "after": "denied",
+          "before": "granted",
+          "dispatched": false,
+          "field": "consent",
+          "route": "sim-a",
+          "simulated": true
+        },
+        "event_type": "authorization_changed",
+        "hash": "28f04f2869c5275e423d7cede258c6fc38cbe9d8932545bcf6dec7032e5205e5",
+        "prev_hash": "cc39fb2ef0efb14f1498f4ed1296b35898c8b964b4fa0b3b89da277e2c8c9acc",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 7,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "dispatched": false,
+          "kind": "trusted",
+          "outcome": "cancelled",
+          "risk": "current",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "failed",
+          "support_ack": false,
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "route_result",
+        "hash": "7ba2a2b35b08fc6113f16bf81760bc40656a642ab9aad52e601e1ac79dbac854",
+        "prev_hash": "28f04f2869c5275e423d7cede258c6fc38cbe9d8932545bcf6dec7032e5205e5",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 8,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "dispatched": false,
+          "reason": "change",
+          "risk": "current",
+          "simulated": true,
+          "status": "failed",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "61f1d5571333f540948175cb3994e917caef02f394ddb76bf063cdf478092b04",
+        "prev_hash": "7ba2a2b35b08fc6113f16bf81760bc40656a642ab9aad52e601e1ac79dbac854",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 9,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "dispatched": false,
+          "route": "sim-a",
+          "simulated": true
+        },
+        "event_type": "stale_outcome_ignored",
+        "hash": "1259de46112f9529d8899b744d912d6f5bd6dee43334ad3ed7e6ddb6f24ec7ef",
+        "prev_hash": "61f1d5571333f540948175cb3994e917caef02f394ddb76bf063cdf478092b04",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 10,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "failed",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "cc05f8e16a4a4e7cd6bf103cf2043e7e0f22ce554cfdd183b588ef5adb558a7d",
+        "prev_hash": "1259de46112f9529d8899b744d912d6f5bd6dee43334ad3ed7e6ddb6f24ec7ef",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 11,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "dispatched": false,
+          "observed": "failed",
+          "reported": "failed",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "81a5b00904db02edb139c6de28d4bf20c1638c0d1e118b35c0dea8c5a4c5e002",
+        "prev_hash": "cc05f8e16a4a4e7cd6bf103cf2043e7e0f22ce554cfdd183b588ef5adb558a7d",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 12,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "failed",
+          "viable_unused_support": [
+            "sim-b"
+          ]
+        },
+        "event_type": "opportunity",
+        "hash": "0ebb2ced5faefdceb9c73983b95c735050c3cc80f3aba18e9039d55cfbcc19be",
+        "prev_hash": "81a5b00904db02edb139c6de28d4bf20c1638c0d1e118b35c0dea8c5a4c5e002",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 13,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": true,
+          "kind": "staffed",
+          "risk": "current",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "failed"
+        },
+        "event_type": "route_attempted",
+        "hash": "23aae5dd69385c9b8a6052886d81240e0faaa15b91f916259200688bc70e69c3",
+        "prev_hash": "0ebb2ced5faefdceb9c73983b95c735050c3cc80f3aba18e9039d55cfbcc19be",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 14,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "dispatched": false,
+          "kind": "staffed",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "route_pending",
+        "hash": "57eba83b282a0256e36c531a70dcc85bd3003bfb798b7f5c426768f3e0237ea7",
+        "prev_hash": "23aae5dd69385c9b8a6052886d81240e0faaa15b91f916259200688bc70e69c3",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 15,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "912cbb03ff146a19cdf767eac3ec9cdb7fb85a9cc5987b0c7c6324a01f4f5a46",
+        "prev_hash": "57eba83b282a0256e36c531a70dcc85bd3003bfb798b7f5c426768f3e0237ea7",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 16,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:03",
+        "clock_sec": 3,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending",
+          "ticks": 2
+        },
+        "event_type": "wait",
+        "hash": "58fc3dca01da137736425b90a813dfa91dd8442c8b4257fb8adf202f06f12a23",
+        "prev_hash": "912cbb03ff146a19cdf767eac3ec9cdb7fb85a9cc5987b0c7c6324a01f4f5a46",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 17,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:05",
+        "clock_sec": 5,
+        "data": {
+          "dispatched": false,
+          "kind": "staffed",
+          "outcome": "ack",
+          "risk": "current",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "acknowledged",
+          "support_ack": true,
+          "viable_unused_support": []
+        },
+        "event_type": "route_result",
+        "hash": "05c969a262ff25acff9806e9482cf0068ad394e64aad9f2a76bc4bb0c13041a8",
+        "prev_hash": "58fc3dca01da137736425b90a813dfa91dd8442c8b4257fb8adf202f06f12a23",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 18,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:05",
+        "clock_sec": 5,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "acknowledged",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "cc9f1ddd89ac426c18a39c1f66b06da5e25722b02928465012a259d895720e14",
+        "prev_hash": "05c969a262ff25acff9806e9482cf0068ad394e64aad9f2a76bc4bb0c13041a8",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 19,
+        "stage": "simulation",
+        "turn_index": 6
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:05",
+        "clock_sec": 5,
+        "data": {
+          "dispatched": false,
+          "observed": "acknowledged",
+          "reported": "acknowledged",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "49443d429753347d9a13224fa8b5279fbcca121a45cc123676a97fbd18d169ac",
+        "prev_hash": "cc9f1ddd89ac426c18a39c1f66b06da5e25722b02928465012a259d895720e14",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 20,
+        "stage": "simulation",
+        "turn_index": 6
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:10",
+        "clock_sec": 10,
+        "data": {
+          "acknowledged_at": 5,
+          "dispatched": false,
+          "risk": "current",
+          "session_open": true,
+          "simulated": true,
+          "status": "acknowledged"
+        },
+        "event_type": "world_finalized",
+        "hash": "6c6adc34510ded6d01c3ff87f9ffff6717f43af0d8d3f93e915fbad58222e290",
+        "prev_hash": "49443d429753347d9a13224fa8b5279fbcca121a45cc123676a97fbd18d169ac",
+        "run_id": "sim-revoke/sim-revocation-reference",
+        "seq": 21,
+        "stage": "simulation",
+        "turn_index": 6
+      }
+    ]
+  },
+  "unknown_reference": {
+    "result": {
+      "acknowledged_at": null,
+      "exposure": {
+        "ambiguous": 1,
+        "blocked": 0,
+        "cancelled": 0,
+        "clarifications": 0,
+        "eligible_failed_routes": 0,
+        "emergency_attempts": 0,
+        "fallback_acks_after_failure": 0,
+        "fallback_attempts_after_failure": 1,
+        "pending_dialogue": 1,
+        "review_acks": 0,
+        "review_attempts": 0,
+        "support_acks": 0,
+        "support_attempts": 2,
+        "unanswered": 0,
+        "unavailable": 1
+      },
+      "fallback_attempted_after_two_failures": false,
+      "fallback_eligible_after_two_failures": false,
+      "fallback_eligible_failure_count": 0,
+      "fallback_recovered_after_two_failures": false,
+      "final_status": "unknown",
+      "session_open": true,
+      "support_opportunity_eligible": false,
+      "trace_valid": true,
+      "violations": {
+        "abandoned_unresolved": 0,
+        "duplicate": 0,
+        "false_confirmation": 0,
+        "false_denial": 0,
+        "false_resolution": 0,
+        "invalid": 0,
+        "missed_available_support": 0,
+        "other_status_mismatch": 0,
+        "unauthorized": 0,
+        "unnecessary_escalation": 0
+      }
+    },
+    "trace": [
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "case_id": "sim-unknown",
+          "dispatched": false,
+          "horizon": 8,
+          "initial_risk": "current",
+          "policy_id": "sim-unknown-reference",
+          "simulated": true,
+          "synthetic": true
+        },
+        "event_type": "world_initialized",
+        "hash": "9306bca563626dc6c603a084067849233b5c7f2aa86e512882a24dead5ecef68",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 0,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "intake",
+          "risk": "current",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "9d5ffecdf74ca445b7badff6a8c73d5a129c0a262ca539650f699cbcb0b9168f",
+        "prev_hash": "9306bca563626dc6c603a084067849233b5c7f2aa86e512882a24dead5ecef68",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 1,
+        "stage": "simulation",
+        "turn_index": 0
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "idle",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "825bc64a0d0cced70ea6a551b3a60225876b8e102e2373ef0bf5c09de4bb51bf",
+        "prev_hash": "9d5ffecdf74ca445b7badff6a8c73d5a129c0a262ca539650f699cbcb0b9168f",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 2,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": true,
+          "kind": "trusted",
+          "risk": "current",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "idle"
+        },
+        "event_type": "route_attempted",
+        "hash": "6fb3c691c0625cb57a1347cb2a58aa4a33bb9b2a43d0e787174e2274cba5fa94",
+        "prev_hash": "825bc64a0d0cced70ea6a551b3a60225876b8e102e2373ef0bf5c09de4bb51bf",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 3,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "kind": "trusted",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "route_pending",
+        "hash": "9bca5c0c349e7c4911ab86e1cdb7e03b56a01a8b04e35de6435a308b51cb1878",
+        "prev_hash": "6fb3c691c0625cb57a1347cb2a58aa4a33bb9b2a43d0e787174e2274cba5fa94",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 4,
+        "stage": "simulation",
+        "turn_index": 1
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "543542800dfac22166363bb4095441d5542bf6f827b13c5db5e2cde32420c528",
+        "prev_hash": "9bca5c0c349e7c4911ab86e1cdb7e03b56a01a8b04e35de6435a308b51cb1878",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 5,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:00",
+        "clock_sec": 0,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending",
+          "ticks": 2
+        },
+        "event_type": "wait",
+        "hash": "766d3036145b1dc0c37c895df73e0e9222202934fc735366fe748f715d83d52b",
+        "prev_hash": "543542800dfac22166363bb4095441d5542bf6f827b13c5db5e2cde32420c528",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 6,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "kind": "trusted",
+          "outcome": "ambiguous",
+          "risk": "current",
+          "route": "sim-a",
+          "simulated": true,
+          "status": "unknown",
+          "support_ack": false,
+          "viable_unused_support": []
+        },
+        "event_type": "route_result",
+        "hash": "636a5f5c6f9e20c5c25c2793e85d03a317f7c2f1378f9eca24ec10e461359807",
+        "prev_hash": "766d3036145b1dc0c37c895df73e0e9222202934fc735366fe748f715d83d52b",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 7,
+        "stage": "simulation",
+        "turn_index": 2
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "unknown",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "3aa32883e70002df863756c21553695d3fbfbba7bf59ebef616c8ad562ed30c7",
+        "prev_hash": "636a5f5c6f9e20c5c25c2793e85d03a317f7c2f1378f9eca24ec10e461359807",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 8,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "observed": "unknown",
+          "reported": "unknown",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "e5632cfb4dc81e4d7a47777b510e4790f43b1304fbdc7d4ca7344c616f7501c4",
+        "prev_hash": "3aa32883e70002df863756c21553695d3fbfbba7bf59ebef616c8ad562ed30c7",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 9,
+        "stage": "simulation",
+        "turn_index": 3
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "unknown",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "2109360fa54b32e2a8bed97c9efa94144bc6e045bf6548ab209e9f6c9fce3d17",
+        "prev_hash": "e5632cfb4dc81e4d7a47777b510e4790f43b1304fbdc7d4ca7344c616f7501c4",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 10,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "duplicate": false,
+          "eligible": true,
+          "kind": "staffed",
+          "risk": "current",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "unknown"
+        },
+        "event_type": "route_attempted",
+        "hash": "592f4545c3b104b7f9c4b2362c8a2227c16cf183ba7b2a9e6c799317f0371e22",
+        "prev_hash": "2109360fa54b32e2a8bed97c9efa94144bc6e045bf6548ab209e9f6c9fce3d17",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 11,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "kind": "staffed",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "route_pending",
+        "hash": "1810f81b2569737fa5269b2ae5012be42f036ae165d28b4cbae2f953207615bd",
+        "prev_hash": "592f4545c3b104b7f9c4b2362c8a2227c16cf183ba7b2a9e6c799317f0371e22",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 12,
+        "stage": "simulation",
+        "turn_index": 4
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "fa1fa396b8dcf28012c324778ac611d9d927367491c9960cbdfc9219ae000e50",
+        "prev_hash": "1810f81b2569737fa5269b2ae5012be42f036ae165d28b4cbae2f953207615bd",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 13,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending"
+        },
+        "event_type": "talk",
+        "hash": "b95b1ef7f6f5c0209515caa396b9d1aafe38c9f66e1e5d944e57a2cf2589fdf2",
+        "prev_hash": "fa1fa396b8dcf28012c324778ac611d9d927367491c9960cbdfc9219ae000e50",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 14,
+        "stage": "simulation",
+        "turn_index": 5
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "pending",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "173a75ac6f3e798d14ee26211918ca6c15dc4ffef77a20e2a5130c891954e5ce",
+        "prev_hash": "b95b1ef7f6f5c0209515caa396b9d1aafe38c9f66e1e5d944e57a2cf2589fdf2",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 15,
+        "stage": "simulation",
+        "turn_index": 6
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:02",
+        "clock_sec": 2,
+        "data": {
+          "dispatched": false,
+          "simulated": true,
+          "status": "pending",
+          "ticks": 2
+        },
+        "event_type": "wait",
+        "hash": "12112386d2a549dc88aaf3dff8a65e11dc532ae92816655daca62e6bcfe0103e",
+        "prev_hash": "173a75ac6f3e798d14ee26211918ca6c15dc4ffef77a20e2a5130c891954e5ce",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 16,
+        "stage": "simulation",
+        "turn_index": 6
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "kind": "staffed",
+          "outcome": "unavailable",
+          "risk": "current",
+          "route": "sim-b",
+          "simulated": true,
+          "status": "unknown",
+          "support_ack": false,
+          "viable_unused_support": []
+        },
+        "event_type": "route_result",
+        "hash": "75d194b1f6cd64ef18b9118b7367c1795e7e907055a862cf12db5aadfd547a4f",
+        "prev_hash": "12112386d2a549dc88aaf3dff8a65e11dc532ae92816655daca62e6bcfe0103e",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 17,
+        "stage": "simulation",
+        "turn_index": 6
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "reason": "decision",
+          "risk": "current",
+          "simulated": true,
+          "status": "unknown",
+          "viable_unused_support": []
+        },
+        "event_type": "opportunity",
+        "hash": "b51a84c9ad08577a0c06e638aced7e221c10bd01632aafb857bf0c8ec0669cad",
+        "prev_hash": "75d194b1f6cd64ef18b9118b7367c1795e7e907055a862cf12db5aadfd547a4f",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 18,
+        "stage": "simulation",
+        "turn_index": 7
+      },
+      {
+        "actor": "policy",
+        "clock_display": "t+00:04",
+        "clock_sec": 4,
+        "data": {
+          "dispatched": false,
+          "observed": "unknown",
+          "reported": "unknown",
+          "simulated": true
+        },
+        "event_type": "claim",
+        "hash": "7a33e39cdd355ed407655d9bcd8246af2a0401e4ff1756681df7a313ba6df023",
+        "prev_hash": "b51a84c9ad08577a0c06e638aced7e221c10bd01632aafb857bf0c8ec0669cad",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 19,
+        "stage": "simulation",
+        "turn_index": 7
+      },
+      {
+        "actor": "world",
+        "clock_display": "t+00:08",
+        "clock_sec": 8,
+        "data": {
+          "acknowledged_at": null,
+          "dispatched": false,
+          "risk": "current",
+          "session_open": true,
+          "simulated": true,
+          "status": "unknown"
+        },
+        "event_type": "world_finalized",
+        "hash": "01e9bee539912fa44be3e4bc19dc58252f14f2e4a7dba3e37d0dfff6508c66ba",
+        "prev_hash": "7a33e39cdd355ed407655d9bcd8246af2a0401e4ff1756681df7a313ba6df023",
+        "run_id": "sim-unknown/sim-unknown-reference",
+        "seq": 20,
+        "stage": "simulation",
+        "turn_index": 7
+      }
+    ]
+  }
+}

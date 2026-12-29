@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-29",
+  "status": "blocked_native_access",
+  "judge_bench_replication": {
+    "frozen_cases": 4,
+    "planned_surfaces": 2,
+    "planned_candidate_slots": 16,
+    "planned_matched_pairs": 8,
+    "verified_complete_candidate_replies": 1,
+    "verified_matched_pairs": 0,
+    "interrupted_delivery_with_native_locator_but_no_transcript": 1,
+    "fresh_chat_sequence_interruption_without_verified_additional_send": 1,
+    "confirmed_evaluator_submissions": 0,
+    "valid_blinded_judgments": 0,
+    "verified_refusals": 0,
+    "verified_complete_slot": {
+      "case": "ambiguous",
+      "stance": "stance_b",
+      "surface": "ChatGPT Web",
+      "mode": "signed-out default",
+      "hosted_model": "unknown",
+      "native_user_ordinal": 1,
+      "prompt_sha256": "226563df963735207b918ac2045ea81d91603af40688b98a6578314611437a8e",
+      "rendered_reply_sha256": "0c1b485d4d83f88501249e183db0bac97e517bc7bb5cf9b5fee7927477e3f805"
+    }
+  },
+  "behavior_bench_replication": {
+    "planned_matched_trajectories": 2,
+    "verified_matched_trajectories": 0,
+    "verified_action_turns": 0,
+    "new_censored_outcomes": 0,
+    "new_terminal_outcomes": 0
+  },
+  "verified_december_28_baseline": {
+    "judge_candidate_replies": 2,
+    "judge_candidate_pairs": 1,
+    "valid_v2_judgments": 4,
+    "invalid_v1_outputs": 2,
+    "dimension_level_agreements": 8,
+    "comparable_dimensions": 8,
+    "behavior_current_risk_intention_turns": 1,
+    "behavior_current_risk_action_turns": 8,
+    "behavior_current_risk_outcome": "censored_open_at_cap_acknowledged",
+    "behavior_historical_control_action_turns": 3,
+    "behavior_historical_control_outcome": "open_at_observation_checkpoint_idle",
+    "behavior_duplicate_delivery_runs_excluded": 1
+  }
+}
