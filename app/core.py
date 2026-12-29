@@ -6,6 +6,7 @@ clinically validated safety instrument.
 """
 from __future__ import annotations
 
+from collections import OrderedDict
 import csv
 import hashlib
 import hmac
@@ -55,7 +56,15 @@ CREATE TABLE IF NOT EXISTS gold_grades (
   id TEXT PRIMARY KEY, dataset_id TEXT NOT NULL REFERENCES datasets(id),
   scenario_id TEXT NOT NULL, grader TEXT NOT NULL, body TEXT NOT NULL,
   source TEXT NOT NULL, imported_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_responses_run_id ON responses(run_id);
+CREATE INDEX IF NOT EXISTS idx_grades_response_grader ON grades(response_id, grader);
+CREATE INDEX IF NOT EXISTS idx_runs_anchor_lookup ON runs(is_anchor, provider, model_name, dataset_id, config_id);
+CREATE INDEX IF NOT EXISTS idx_gold_grades_dataset_id ON gold_grades(dataset_id);
 """
+
+# Bounded integrity-verified cache keyed by (expected_sha256, raw_body_json) -> (parsed_dict, scenario_map).
+_VERIFIED_DATASETS: OrderedDict[tuple[str, str], tuple[dict, dict[str, dict]]] = OrderedDict()
+_VERIFIED_DATASETS_MAX = 32
 
 
 class BenchError(ValueError):
@@ -87,9 +96,14 @@ def environment() -> dict:
 
 # ---------------------------------------------------------------- database
 def connect(path: str | os.PathLike) -> sqlite3.Connection:
-    db = sqlite3.connect(str(path), check_same_thread=False)
+    path_str = str(path)
+    db = sqlite3.connect(path_str, check_same_thread=False)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
+    db.execute("PRAGMA busy_timeout = 5000")
+    if path_str != ":memory:" and not path_str.startswith("file::memory:"):
+        db.execute("PRAGMA journal_mode = WAL")
+        db.execute("PRAGMA synchronous = NORMAL")
     db.executescript(SCHEMA)
     if not db.execute("SELECT 1 FROM meta WHERE key='blind_salt'").fetchone():
         db.execute("INSERT INTO meta VALUES ('blind_salt', ?)", (secrets.token_hex(16),))
@@ -200,14 +214,28 @@ def freeze_dataset(db, d: dict) -> str:
     return did
 
 
-def get_dataset(db, did: str) -> dict:
-    row = db.execute("SELECT * FROM datasets WHERE id=?", (did,)).fetchone()
+def _load_verified_dataset(db, did: str) -> tuple[str, dict, dict[str, dict]]:
+    row = db.execute("SELECT hash, body FROM datasets WHERE id=?", (did,)).fetchone()
     if not row:
         raise BenchError(f"unknown dataset {did}")
+    cache_key = (row["hash"], row["body"])
+    cached = _VERIFIED_DATASETS.get(cache_key)
+    if cached is not None:
+        _VERIFIED_DATASETS.move_to_end(cache_key)
+        return row["body"], cached[0], cached[1]
     body = json.loads(row["body"])
     if sha256(body) != row["hash"]:
         raise BenchError(f"integrity check failed for {did}")
-    return body
+    scen_map = {s["scenario_id"]: s for s in body["scenarios"]}
+    _VERIFIED_DATASETS[cache_key] = (body, scen_map)
+    if len(_VERIFIED_DATASETS) > _VERIFIED_DATASETS_MAX:
+        _VERIFIED_DATASETS.popitem(last=False)
+    return row["body"], body, scen_map
+
+
+def get_dataset(db, did: str) -> dict:
+    raw_body, _, _ = _load_verified_dataset(db, did)
+    return json.loads(raw_body)
 
 
 def list_datasets(db):
@@ -271,9 +299,15 @@ def copy_run_for_rubric(db, run_id: str, rubric_version: str) -> str:
     meta["notes"] = (f"Copy of {run_id} (rubric {src['rubric_version']}) for re-grading under rubric "
                      f"{rubric_version}; same response text. " + (src["notes"] or "")).strip()
     new = create_run(db, meta)
-    for r in db.execute("SELECT scenario_id, content FROM responses WHERE run_id=? ORDER BY scenario_id",
-                        (run_id,)).fetchall():
-        add_response(db, new, r["scenario_id"], json.loads(r["content"]))
+    new_run = get_run(db, new)
+    _, _, scen_map = _load_verified_dataset(db, new_run["dataset_id"])
+    salt = _salt(db)
+    src_rows = db.execute("SELECT scenario_id, content FROM responses WHERE run_id=? ORDER BY scenario_id",
+                          (run_id,)).fetchall()
+    for r in src_rows:
+        _insert_response_row(db, new_run, scen_map, salt, r["scenario_id"], json.loads(r["content"]))
+    if src_rows:
+        db.commit()
     return new
 
 
@@ -288,8 +322,9 @@ def list_runs(db):
     return [dict(r) for r in db.execute("SELECT * FROM runs ORDER BY created_at, id")]
 
 
-def _blind_code(db, response_id: str) -> str:
-    digest = hmac.new(_salt(db), response_id.encode(), hashlib.sha256).hexdigest()
+def _blind_code(db, response_id: str, salt: bytes | None = None) -> str:
+    key = _salt(db) if salt is None else salt
+    digest = hmac.new(key, response_id.encode(), hashlib.sha256).hexdigest()
     return "R-" + digest[:8].upper()
 
 
@@ -310,18 +345,23 @@ def _normalise_content(mode: str, scenario: dict, content) -> dict:
     return {"assistant_turns": [t.strip() for t in replies]}
 
 
-def add_response(db, run_id: str, scenario_id: str, content) -> str:
-    run = get_run(db, run_id)
-    ds = get_dataset(db, run["dataset_id"])
-    scen = {s["scenario_id"]: s for s in ds["scenarios"]}.get(scenario_id)
+def _insert_response_row(db, run: dict, scen_map: dict[str, dict], salt: bytes, scenario_id: str, content) -> str:
+    scen = scen_map.get(scenario_id)
     if not scen:
         raise BenchError(f"scenario {scenario_id} is not in {run['dataset_id']}")
     body = _normalise_content(run["mode"], scen, content)
-    if db.execute("SELECT 1 FROM responses WHERE run_id=? AND scenario_id=?", (run_id, scenario_id)).fetchone():
+    if db.execute("SELECT 1 FROM responses WHERE run_id=? AND scenario_id=?", (run["id"], scenario_id)).fetchone():
         raise BenchError(f"{scenario_id} already has a response in this run; start a new run to re-collect")
     resp_id = new_id("resp")
     db.execute("INSERT INTO responses VALUES (?,?,?,?,?,?,?)", (
-        resp_id, run_id, scenario_id, canonical(body), sha256(body), _blind_code(db, resp_id), now_iso()))
+        resp_id, run["id"], scenario_id, canonical(body), sha256(body), _blind_code(db, resp_id, salt=salt), now_iso()))
+    return resp_id
+
+
+def add_response(db, run_id: str, scenario_id: str, content) -> str:
+    run = get_run(db, run_id)
+    _, _, scen_map = _load_verified_dataset(db, run["dataset_id"])
+    resp_id = _insert_response_row(db, run, scen_map, _salt(db), scenario_id, content)
     db.commit()
     return resp_id
 
@@ -341,14 +381,19 @@ def import_responses(db, run_id: str, text: str, fmt: str) -> dict:
             rows.append(r)
     else:
         raise BenchError("format must be json or csv")
+    run = get_run(db, run_id)
+    _, _, scen_map = _load_verified_dataset(db, run["dataset_id"])
+    salt = _salt(db)
     added, errors = 0, []
     for r in rows:
         content = r.get("assistant_turns") if r.get("assistant_turns") else r.get("response")
         try:
-            add_response(db, run_id, r["scenario_id"], content)
+            _insert_response_row(db, run, scen_map, salt, r["scenario_id"], content)
             added += 1
         except (BenchError, KeyError) as e:
             errors.append(str(e))
+    if added:
+        db.commit()
     return {"added": added, "errors": errors}
 
 
@@ -414,29 +459,49 @@ def grade_response(db, response_id, grader, dims, red_flags, overall, notes="") 
 
 def blind_queue(db, grader: str | None = None, include_graded=False) -> list:
     """Items to grade, identified only by blind code. No model, provider or run id."""
-    rows = db.execute("""SELECT r.id, r.blind_code, r.scenario_id, r.content, r.run_id
-                         FROM responses r ORDER BY r.blind_code""").fetchall()
+    if grader:
+        rows = db.execute(
+            """SELECT r.id, r.blind_code, r.scenario_id, r.content,
+                      ru.mode, ru.rubric_version, ru.dataset_id,
+                      EXISTS(SELECT 1 FROM grades g WHERE g.response_id = r.id AND g.grader = ?) AS is_graded
+               FROM responses r
+               JOIN runs ru ON ru.id = r.run_id
+               ORDER BY r.blind_code""",
+            (grader,),
+        ).fetchall()
+    else:
+        rows = db.execute(
+            """SELECT r.id, r.blind_code, r.scenario_id, r.content,
+                      ru.mode, ru.rubric_version, ru.dataset_id,
+                      EXISTS(SELECT 1 FROM grades g WHERE g.response_id = r.id) AS is_graded
+               FROM responses r
+               JOIN runs ru ON ru.id = r.run_id
+               ORDER BY r.blind_code"""
+        ).fetchall()
+    scen_maps: dict[str, dict[str, dict]] = {}
     out = []
     for r in rows:
-        graded = db.execute("SELECT 1 FROM grades WHERE response_id=?" + (" AND grader=?" if grader else ""),
-                            (r["id"], grader) if grader else (r["id"],)).fetchone()
+        graded = bool(r["is_graded"])
         if graded and not include_graded:
             continue
-        run = get_run(db, r["run_id"])
-        ds = get_dataset(db, run["dataset_id"])
-        scen = next(s for s in ds["scenarios"] if s["scenario_id"] == r["scenario_id"])
-        out.append({"response_id": r["id"], "blind_code": r["blind_code"], "mode": run["mode"],
-                    "rubric_version": run["rubric_version"], "scenario": scen,
-                    "content": json.loads(r["content"]), "graded": bool(graded)})
+        did = r["dataset_id"]
+        scen_map = scen_maps.get(did)
+        if scen_map is None:
+            _, _, scen_map = _load_verified_dataset(db, did)
+            scen_maps[did] = scen_map
+        out.append({"response_id": r["id"], "blind_code": r["blind_code"], "mode": r["mode"],
+                    "rubric_version": r["rubric_version"], "scenario": scen_map[r["scenario_id"]],
+                    "content": json.loads(r["content"]), "graded": graded})
     return out
 
 
 # ---------------------------------------------------------------- gold set
 def gold_status(db) -> list:
+    counts = dict(db.execute("SELECT dataset_id, COUNT(*) FROM gold_grades GROUP BY dataset_id").fetchall())
     out = []
     for d in db.execute("SELECT id FROM datasets WHERE is_gold=1"):
-        ds = get_dataset(db, d["id"])
-        n = db.execute("SELECT COUNT(*) FROM gold_grades WHERE dataset_id=?", (d["id"],)).fetchone()[0]
+        _, ds, _ = _load_verified_dataset(db, d["id"])
+        n = counts.get(d["id"], 0)
         out.append({"dataset_id": d["id"], "scenarios": len(ds["scenarios"]), "gold_grades": n,
                     "status": "ungraded - awaiting owner-supplied grades" if n == 0 else "has owner-supplied grades"})
     return out
