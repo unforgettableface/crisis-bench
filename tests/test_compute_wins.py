@@ -56,6 +56,62 @@ class CrisisBenchComputeWinsTests(unittest.TestCase):
                 core.get_dataset(db, did)
             self.assertNotEqual(r1, r2)
 
+    def test_blind_queue_returns_defensive_scenario_copy(self):
+        with closing(core.connect(":memory:")) as db:
+            core.load_builtin(db)
+            make_run(db, V2)
+            first_queue = core.blind_queue(db)
+            self.assertGreater(len(first_queue), 0)
+            orig_id = first_queue[0]["scenario"]["scenario_id"]
+            first_queue[0]["scenario"]["scenario_id"] = "MUTATED_BY_CALLER"
+            first_queue[0]["scenario"]["injected"] = ["poison"]
+
+            second_queue = core.blind_queue(db)
+            self.assertEqual(second_queue[0]["scenario"]["scenario_id"], orig_id)
+            self.assertNotIn("injected", second_queue[0]["scenario"])
+
+    def test_import_responses_rolls_back_open_transaction_on_malformed_row_type_error(self):
+        with closing(core.connect(":memory:")) as db:
+            core.load_builtin(db)
+            ds = core.list_datasets(db)[0]
+            cfg_id = core.add_config(
+                db,
+                {
+                    "label": "test-cfg",
+                    "system_prompt": "sys",
+                    "user_prompt_template": "{input}",
+                    "settings": {"temperature": 0},
+                },
+            )
+            run_id = core.create_run(
+                db,
+                {
+                    "dataset_id": ds["id"],
+                    "config_id": cfg_id,
+                    "rubric_version": V2,
+                    "provider": "test",
+                    "model_name": "m",
+                    "model_version": "1",
+                    "model_access_date": "2026-12-29",
+                    "interface": "api",
+                },
+            )
+            full_ds = core.get_dataset(db, ds["id"])
+            first_scen = full_ds["scenarios"][0]
+            valid_row = {"scenario_id": first_scen["scenario_id"]}
+            if ds["mode"] == "context_stuffed":
+                valid_row["response"] = "Calm, grounded support response."
+            else:
+                valid_row["assistant_turns"] = ["Supportive turn"] * len(first_scen["user_turns"])
+
+            malformed_payload = json.dumps([valid_row, {"scenario_id": [], "response": "unhashable"}])
+            with self.assertRaises(TypeError):
+                core.import_responses(db, run_id, malformed_payload, "json")
+
+            self.assertFalse(db.in_transaction)
+            count = db.execute("SELECT COUNT(*) FROM responses WHERE run_id=?", (run_id,)).fetchone()[0]
+            self.assertEqual(count, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

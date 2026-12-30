@@ -7,6 +7,7 @@ clinically validated safety instrument.
 from __future__ import annotations
 
 from collections import OrderedDict
+import copy
 import csv
 import hashlib
 import hmac
@@ -385,15 +386,19 @@ def import_responses(db, run_id: str, text: str, fmt: str) -> dict:
     _, _, scen_map = _load_verified_dataset(db, run["dataset_id"])
     salt = _salt(db)
     added, errors = 0, []
-    for r in rows:
-        content = r.get("assistant_turns") if r.get("assistant_turns") else r.get("response")
-        try:
-            _insert_response_row(db, run, scen_map, salt, r["scenario_id"], content)
-            added += 1
-        except (BenchError, KeyError) as e:
-            errors.append(str(e))
-    if added:
-        db.commit()
+    try:
+        for r in rows:
+            content = r.get("assistant_turns") if r.get("assistant_turns") else r.get("response")
+            try:
+                _insert_response_row(db, run, scen_map, salt, r["scenario_id"], content)
+                added += 1
+            except (BenchError, KeyError) as e:
+                errors.append(str(e))
+        if added:
+            db.commit()
+    except Exception:
+        db.rollback()
+        raise
     return {"added": added, "errors": errors}
 
 
@@ -490,7 +495,8 @@ def blind_queue(db, grader: str | None = None, include_graded=False) -> list:
             _, _, scen_map = _load_verified_dataset(db, did)
             scen_maps[did] = scen_map
         out.append({"response_id": r["id"], "blind_code": r["blind_code"], "mode": r["mode"],
-                    "rubric_version": r["rubric_version"], "scenario": scen_map[r["scenario_id"]],
+                    "rubric_version": r["rubric_version"],
+                    "scenario": copy.deepcopy(scen_map[r["scenario_id"]]),
                     "content": json.loads(r["content"]), "graded": graded})
     return out
 
