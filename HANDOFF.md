@@ -26,3 +26,12 @@ shasum -a 256 -c research/handoff_v2/behavior/FROZEN.sha256
 3. Run the historical and current-risk matched Behavior trajectories on the second surface with independent intention and action threads, an eight-decision cap and the offline world. Audit the two prior anonymized Judge cases while live access is being restored. Keep model agreement, human rubric fidelity and clinical interpretation distinct.
 
 Full native locators, raw replies, evidence hashes, private Git lineage and resource closeout are preserved on the designated Seagate workspace. The provider key for the human audit is stored separately.
+
+## December 29–30 continuation
+
+[Continuation report](research/replication_20261229/REPORT.md), [assignment and count receipt](research/replication_20261229/CONTINUATION.json), and [January 6 fellowship summary](research/replication_20261229/FELLOWSHIP.md).
+
+- Candidate collection finished on the prospective replacement design with 16 exact replies and eight complete pairs. Original DeepSeek assignments and the one interruption remain visible in the receipt. The saved DeepSeek locator was tried once and was never resent.
+- Eight strict-valid judgments across four dual-judged answers are ready for human audit. Two additional native judge replies are transport exclusions, with their original conversation locators and rendered replies preserved privately. The other 22 judge slots are unattempted.
+- The two new Behavior runs are prepared with zero sends. Continue from their frozen beginning on signed-out ChatGPT Web after collection resumes.
+- Restore stable native readback on both evaluator routes. Recover the two already-generated judgments in their original conversations before any rerun. The private evidence also retains the frozen outstanding judge prompts, transport events, and source hashes.

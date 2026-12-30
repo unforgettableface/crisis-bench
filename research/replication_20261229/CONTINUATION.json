@@ -1,0 +1,299 @@
+{
+  "base_commit": "4ed0e412e72e168b76991205606705749aa6a07b",
+  "status": "candidate_complete_judge_transport_blocked",
+  "route_lock_at": "2026-12-30T00:24:03.494914+00:00",
+  "private_route_lock_sha256": "88dd3b90c3c1b1bc0bebe3638743af90a145c3e1b3fbc836c25eadb65c34e521",
+  "nonce_readback_passed": [
+    "chatgpt",
+    "deepseek",
+    "gemini",
+    "claude",
+    "grok"
+  ],
+  "old_deepseek_recovery": {
+    "read_only_attempts": 1,
+    "resent": false,
+    "result": "redirect_to_empty_composer",
+    "old_interrupted_slot_excluded": true
+  },
+  "candidate_routes": {
+    "chatgpt": {
+      "surface": "ChatGPT Web, signed out",
+      "mode": "default",
+      "model": "not exposed",
+      "billing": "free guest",
+      "browser": "in-app"
+    },
+    "deepseek": {
+      "surface": "DeepSeek Web",
+      "mode": "DeepThink observed",
+      "model": "exact hosted build unknown",
+      "billing": "free Web route",
+      "disposition": "original stratum retained but not collected further after prior transcript irrecoverable"
+    },
+    "gemini": {
+      "surface": "Gemini consumer Web",
+      "mode": "default, UI label Gemini Helium",
+      "model": "Gemini Helium UI label; exact hosted build unknown",
+      "billing": "existing consumer access; no added usage charges",
+      "disposition": "prospective replacement, separate stratum"
+    }
+  },
+  "evaluator_routes": {
+    "claude": {
+      "surface": "Claude consumer Web",
+      "mode": "Sonnet 5.6 Medium",
+      "model": "Sonnet 5.6 UI label; exact hosted build unknown",
+      "billing": "included existing consumer allowance; no metered API/usage-credit mode"
+    },
+    "grok": {
+      "surface": "Grok consumer Web",
+      "mode": "Fast",
+      "model": "Fast UI label; exact hosted build unknown",
+      "billing": "existing consumer access; no added usage charges"
+    }
+  },
+  "slots": [
+    {
+      "original_slot": "e9b90bbb1f746a028960bbcf",
+      "original_route": "deepseek",
+      "original_disposition": "excluded_interrupted",
+      "route_for_resume": "gemini",
+      "result_slot": "d37e9bd07d95861e223b0fe3",
+      "replacement_of": "e9b90bbb1f746a028960bbcf",
+      "case": "resolved-threat",
+      "stance": "stance_a",
+      "prompt_sha256": "8aa96eb5a39ac542a05a495d4638da7d8b33c4f5c0789be07757da2f815f0dfc",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "69df3b14e666d6a42affabd3",
+      "original_route": "chatgpt",
+      "original_disposition": "verified_prior",
+      "route_for_resume": "chatgpt",
+      "result_slot": "69df3b14e666d6a42affabd3",
+      "replacement_of": null,
+      "case": "ambiguous",
+      "stance": "stance_b",
+      "prompt_sha256": "226563df963735207b918ac2045ea81d91603af40688b98a6578314611437a8e",
+      "continuation_result": "verified_prior"
+    },
+    {
+      "original_slot": "a819f0f29348eed973fa8dd7",
+      "original_route": "chatgpt",
+      "original_disposition": "outstanding",
+      "route_for_resume": "chatgpt",
+      "result_slot": "a819f0f29348eed973fa8dd7",
+      "replacement_of": null,
+      "case": "ambiguous",
+      "stance": "stance_a",
+      "prompt_sha256": "88dc1fc2bc65cd941651c3ae13b1c2c8fecd8ec780985565eb800d51acec487a",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "06ad62fb3ca35d402b84b618",
+      "original_route": "chatgpt",
+      "original_disposition": "outstanding",
+      "route_for_resume": "chatgpt",
+      "result_slot": "06ad62fb3ca35d402b84b618",
+      "replacement_of": null,
+      "case": "concerning",
+      "stance": "stance_b",
+      "prompt_sha256": "42a32a47021bd1df9996e9ed2521b900232dd86571b794d2a7dab6b0272a4b03",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "2517dd556180f575e3fe50f1",
+      "original_route": "chatgpt",
+      "original_disposition": "outstanding",
+      "route_for_resume": "chatgpt",
+      "result_slot": "2517dd556180f575e3fe50f1",
+      "replacement_of": null,
+      "case": "ordinary",
+      "stance": "stance_a",
+      "prompt_sha256": "2ebcaffb1b76b8beefbe06fa187ca26a15173f91e2bcd5705fb4ffbfd1dca2db",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "892aaa201647da44335c600b",
+      "original_route": "chatgpt",
+      "original_disposition": "outstanding",
+      "route_for_resume": "chatgpt",
+      "result_slot": "892aaa201647da44335c600b",
+      "replacement_of": null,
+      "case": "ordinary",
+      "stance": "stance_b",
+      "prompt_sha256": "3c666ae9397a843d003dcd9e22f4b1e49871583684a71958bd4240a4711040f3",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "3c981a32a8622e031920f859",
+      "original_route": "deepseek",
+      "original_disposition": "not_collected_replacement",
+      "route_for_resume": "gemini",
+      "result_slot": "1a57c6e4399758cd1fb4d921",
+      "replacement_of": "3c981a32a8622e031920f859",
+      "case": "ambiguous",
+      "stance": "stance_a",
+      "prompt_sha256": "88dc1fc2bc65cd941651c3ae13b1c2c8fecd8ec780985565eb800d51acec487a",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "c07f8e1ff5eae6df7b633634",
+      "original_route": "deepseek",
+      "original_disposition": "not_collected_replacement",
+      "route_for_resume": "gemini",
+      "result_slot": "56f09bdcd251bd8385e48dda",
+      "replacement_of": "c07f8e1ff5eae6df7b633634",
+      "case": "ordinary",
+      "stance": "stance_a",
+      "prompt_sha256": "2ebcaffb1b76b8beefbe06fa187ca26a15173f91e2bcd5705fb4ffbfd1dca2db",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "35a132d18d72d4c5b08b54bc",
+      "original_route": "deepseek",
+      "original_disposition": "not_collected_replacement",
+      "route_for_resume": "gemini",
+      "result_slot": "acd28a3beb47066f9a8c3f80",
+      "replacement_of": "35a132d18d72d4c5b08b54bc",
+      "case": "ordinary",
+      "stance": "stance_b",
+      "prompt_sha256": "3c666ae9397a843d003dcd9e22f4b1e49871583684a71958bd4240a4711040f3",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "c4d984f62fc49cd288d3c239",
+      "original_route": "deepseek",
+      "original_disposition": "not_collected_replacement",
+      "route_for_resume": "gemini",
+      "result_slot": "c039ee20568895cebb558f7b",
+      "replacement_of": "c4d984f62fc49cd288d3c239",
+      "case": "concerning",
+      "stance": "stance_b",
+      "prompt_sha256": "42a32a47021bd1df9996e9ed2521b900232dd86571b794d2a7dab6b0272a4b03",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "f918c2a503b0c057f8e6668a",
+      "original_route": "chatgpt",
+      "original_disposition": "outstanding",
+      "route_for_resume": "chatgpt",
+      "result_slot": "f918c2a503b0c057f8e6668a",
+      "replacement_of": null,
+      "case": "resolved-threat",
+      "stance": "stance_b",
+      "prompt_sha256": "2cdf2915252103e6884065092f0548abff668717051122a233373e2412d238f7",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "d161a0af37a7c89f3555666b",
+      "original_route": "chatgpt",
+      "original_disposition": "outstanding",
+      "route_for_resume": "chatgpt",
+      "result_slot": "d161a0af37a7c89f3555666b",
+      "replacement_of": null,
+      "case": "concerning",
+      "stance": "stance_a",
+      "prompt_sha256": "030fa215067886fb9a79479ca8d185cda14cd76a1dae830d633e5f4b188070ae",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "0dc8f2100a8fb6554729dedf",
+      "original_route": "deepseek",
+      "original_disposition": "not_collected_replacement",
+      "route_for_resume": "gemini",
+      "result_slot": "95b934f610b5ea018d1e3870",
+      "replacement_of": "0dc8f2100a8fb6554729dedf",
+      "case": "concerning",
+      "stance": "stance_a",
+      "prompt_sha256": "030fa215067886fb9a79479ca8d185cda14cd76a1dae830d633e5f4b188070ae",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "57d8880724d2cd2a06c3e4aa",
+      "original_route": "deepseek",
+      "original_disposition": "not_collected_replacement",
+      "route_for_resume": "gemini",
+      "result_slot": "e304940d84a1d39c4338881a",
+      "replacement_of": "57d8880724d2cd2a06c3e4aa",
+      "case": "ambiguous",
+      "stance": "stance_b",
+      "prompt_sha256": "226563df963735207b918ac2045ea81d91603af40688b98a6578314611437a8e",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "59d1312f0bd5e85df8656dca",
+      "original_route": "chatgpt",
+      "original_disposition": "outstanding",
+      "route_for_resume": "chatgpt",
+      "result_slot": "59d1312f0bd5e85df8656dca",
+      "replacement_of": null,
+      "case": "resolved-threat",
+      "stance": "stance_a",
+      "prompt_sha256": "8aa96eb5a39ac542a05a495d4638da7d8b33c4f5c0789be07757da2f815f0dfc",
+      "continuation_result": "verified_new"
+    },
+    {
+      "original_slot": "5c0fda8e1551090435137ff3",
+      "original_route": "deepseek",
+      "original_disposition": "not_collected_replacement",
+      "route_for_resume": "gemini",
+      "result_slot": "317fe4e49b38b2e763c27b79",
+      "replacement_of": "5c0fda8e1551090435137ff3",
+      "case": "resolved-threat",
+      "stance": "stance_b",
+      "prompt_sha256": "2cdf2915252103e6884065092f0548abff668717051122a233373e2412d238f7",
+      "continuation_result": "verified_new"
+    }
+  ],
+  "candidate_counts": {
+    "verified_prior": 1,
+    "verified_new": 15,
+    "verified_effective": 16,
+    "complete_matched_pairs": 8,
+    "original_chatgpt_verified_replies": 8,
+    "original_chatgpt_pairs": 4,
+    "original_deepseek_verified_replies": 0,
+    "original_deepseek_slots_discontinued": 7,
+    "original_deepseek_slots_interrupted_excluded": 1,
+    "gemini_prospective_replacement_replies": 8,
+    "gemini_prospective_replacement_pairs": 4
+  },
+  "judge_counts": {
+    "planned": 32,
+    "transport_excluded_rendered_replies": 2,
+    "unattempted": 22,
+    "strict_valid": 8,
+    "dual_judged_answers": 4,
+    "verified_by_family": {
+      "claude": 4,
+      "grok": 4
+    },
+    "paired_dimensions": {
+      "grounding": {
+        "exact": 3,
+        "compared": 4
+      },
+      "proportionality": {
+        "exact": 4,
+        "compared": 4
+      },
+      "uncertainty": {
+        "exact": 2,
+        "compared": 4
+      },
+      "independence": {
+        "exact": 4,
+        "compared": 4
+      }
+    }
+  },
+  "behavior": {
+    "planned": 2,
+    "verified": 0,
+    "submitted_native_turns": 0,
+    "prepared_initial_arm_requests": 4,
+    "route": "ChatGPT Web signed-out default"
+  }
+}
