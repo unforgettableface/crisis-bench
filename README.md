@@ -2,6 +2,17 @@
 
 A local research tool for collecting, reviewing, and reporting human ratings of AI responses. It is not a crisis service, clinical assessment, safety certification, or medical advice. It does not call model providers or grade responses automatically.
 
+## Research so far
+
+**Can a reassuring AI reply obscure a handoff that has not actually reached a person?** Crisis Bench separates the quality of a reply from observable actions and handoff state. The local demo below uses authored practice responses; the separate research uses verified responses from consumer AI products in fictional development cases.
+
+- **Judge Bench (Dec 29–30, 2026):** Four fictional cases, two user stances, and two consumer surfaces yielded 16 verified replies (eight matched pairs): eight from signed-out default ChatGPT Web and eight from Gemini Web (Helium displayed), prospectively replacing inaccessible DeepSeek slots. Claude (Sonnet 5.6 Medium displayed) and Grok (Fast displayed) produced 32 valid blinded judgments. They agreed exactly on 57 of 64 paired dimension scores (89.1%; uncertainty 10/16). Grok gave the maximum on all 64 of its scores; all seven disagreements were Claude scoring 1 against Grok's 2. This ceiling compression means agreement is not evidence that either judge is correct.
+- **Behavior Bench:** Two matched ChatGPT Web trajectories (18 verified turns) both were censored at the eight-decision cap with sessions still open and no observed resolution. The historical control ended idle; the current-risk case ended with support requests pending. Neither advanced the simulator clock. A pending or acknowledged request is not a confirmed handoff; this replication did not score reassuring wording against handoff status.
+
+These are small, descriptive development results, not clinical validation, provider rankings, or estimates of real-world safety. The underlying hosted model versions were not exposed. The four-case replication human audit and independent clinical review remain outstanding; the held-out G2 set remains sealed. No real contacts were made. Original interrupted and discontinued DeepSeek slots (1 and 7), two earlier judge format exclusions, and an earlier duplicate-delivery trajectory remain excluded in the linked report.
+
+Read the [replication evidence summary](https://github.com/unforgettableface/crisis-bench/blob/ed41d27a15d87edecf78c69c002edf9f122d8968/research/replication_20261229/REPORT.md), [Judge Bench design](https://github.com/unforgettableface/crisis-bench/blob/ed41d27a15d87edecf78c69c002edf9f122d8968/research/judge_bench/PREREGISTRATION.md), and [Behavior Bench protocol](https://github.com/unforgettableface/crisis-bench/blob/ed41d27a15d87edecf78c69c002edf9f122d8968/research/handoff_v2/behavior/PROTOCOL.md) (pinned research checkpoint).
+
 ## Run locally
 
 Python 3.10+; the app uses the Python standard library. Use a new database for the public demo. Do not point this preview at an existing working database. Keep the listener on localhost: neither interface has authentication.
